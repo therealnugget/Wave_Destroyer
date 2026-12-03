@@ -3,6 +3,8 @@
 #include "bat.hpp"
 #include "ghost.hpp"
 #include "spinning blade.hpp"
+#include "tower.hpp"
+#include "blood demon.hpp"
 #include "multicast delegates.hpp"
 #include "Item.hpp"
 #include "Crystal.hpp"
@@ -15,7 +17,7 @@ Text* EnemySpawner::waveText;
 Timer* EnemySpawner::waveTextTimer = nullptr;
 Node<Enemy*> *EnemySpawner::enemies = nullptr;
 int EnemySpawner::waveIndex = 0;
-int EnemySpawner::maxEnemies = 30;
+int EnemySpawner::maxEnemies = 10;
 int EnemySpawner::progressionIndex = -1;
 Text::TextData EnemySpawner::textData;
 float EnemySpawner::minPlrDist = FLT_MAX;
@@ -26,6 +28,7 @@ void EnemySpawner::DestroyWaveText(void) {
 	waveTextTimer = nullptr;
 	delete waveText;
 }
+//if you're trying to spawn an enemy from another script, use the AddEnemy function; do not use this one.
 Enemy *EnemySpawner::SpawnEnemy(int type, FVector2 position) {
 	Enemy* returnVal
 #ifdef DEBUG_BUILD
@@ -47,6 +50,12 @@ Enemy *EnemySpawner::SpawnEnemy(int type, FVector2 position) {
 		break;
 	case spinning_blade:
 		returnVal = new SpinningBlade();
+		break;
+	case tower:
+		returnVal = new Tower();
+		break;
+	case demon:
+		returnVal = new Demon();
 		break;
 	default:
 		ThrowError("unsupported enemy type");
@@ -82,7 +91,7 @@ void EnemySpawner::Update(void) {
 		waveTextTimer = new Timer();
 	}
 	lastFrameEndWave = bIsEndWave;
-	if (frameIndex++ % spawnFrameInterval || numSelfSpawnedEnemies == maxEnemies) return;
+	if ((frameIndex++ % spawnFrameInterval) || numSelfSpawnedEnemies == maxEnemies) return;
 	int bitIndex = 1;
 	while (bitIndex != 0 && numSelfSpawnedEnemies != maxEnemies) {
 		if (enemyTypeProgression[progressionIndex] & bitIndex) {

@@ -10,7 +10,10 @@ FVector2 Environment::lastInpVec = FVector2::Zero;
 IntVec2 Environment::minTreePos;
 IntVec2 Environment::maxTreePos;
 IntVec2 Environment::RandOffScreenPos(void) {
-	auto randPos = Main::GetRandIVec(Camera::GetCamExtentWorld(-1.f), Camera::GetCamExtentWorld(1.f)) + GetRandExtentInput();
+	return RandOffScreenPos(GetRandExtentInput());
+}
+IntVec2 Environment::RandOffScreenPos(IntVec2 input) {
+	auto randPos = Main::GetRandIVec(Camera::GetCamExtentWorld(-1.f), Camera::GetCamExtentWorld(1.f)) + input;
 	Main::AssignIfLess(randPos, minTreePos);
 	Main::AssignIfMore(randPos, maxTreePos);
 	return randPos;

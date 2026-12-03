@@ -154,6 +154,7 @@
   <ItemGroup>
     <ClCompile Include="animations.cpp" />
     <ClCompile Include="bat.cpp" />
+    <ClCompile Include="blood demon.cpp" />
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="chest.cpp" />
     <ClCompile Include="create shapes.cpp" />
@@ -175,12 +176,14 @@
     <ClCompile Include="textures.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="InsigniaEquipped.cpp" />
+    <ClCompile Include="tower.cpp" />
     <ClCompile Include="winMgr.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="animations.hpp" />
     <ClInclude Include="array.hpp" />
     <ClInclude Include="bat.hpp" />
+    <ClInclude Include="blood demon.hpp" />
     <ClInclude Include="camera.hpp" />
     <ClInclude Include="chest.hpp" />
     <ClInclude Include="create shapes.hpp" />
@@ -203,6 +206,7 @@
     <ClInclude Include="textures.hpp" />
     <ClInclude Include="debug.hpp" />
     <ClInclude Include="timer.hpp" />
+    <ClInclude Include="tower.hpp" />
     <ClInclude Include="types.hpp" />
     <ClInclude Include="usefulTypedefs.hpp" />
     <ClInclude Include="InsigniaEquipped.hpp" />

@@ -9,7 +9,7 @@ bool Enemy::isSingleEnemy = true;
 float Enemy::knockBack = 10.f;
 std::vector<int> Enemy::insigniaTagList;
 const std::unordered_map<int, const char*> Enemy::debuffPaths = { {confused, "question mark/question mark"}, {poisoned, "poison/poison debuff"} };
-Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _damage, float _selfDamage, float _speed, int _numColsOnFrame, bool isBoss, float _minionSpawnTime, float _minionSpawnTimeVar, int _numMinions, int _numCrystals): frameIndex(0), _debuffActive(0), debuffImgOffset(debuffOffset), numColsOnFrame(_numColsOnFrame), speed(_speed), damage(_damage), selfDamage(_selfDamage), lateUpdateNode(nullptr), health(max_health), minionSpawnTime(_minionSpawnTime), minionSpawnTimeVariance(_minionSpawnTimeVar), numMinions(_numMinions), bIsBoss(isBoss), numCrystalsDrop(_numCrystals + boss_num_crystal_add * bIsBoss), Behaviour(&data) {
+Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _damage, float _selfDamage, float _speed, int _numColsOnFrame, bool isBoss, float _minionSpawnTime, float _minionSpawnTimeVar, int _numMinions, int _numCrystals, bool defaultDeathBehaviour, int _hurtAnim, int _deathAnim): frameIndex(0), _debuffActive(0), debuffImgOffset(debuffOffset), numColsOnFrame(_numColsOnFrame), speed(_speed), damage(_damage), selfDamage(_selfDamage), lateUpdateNode(nullptr), health(max_health), minionSpawnTime(_minionSpawnTime), minionSpawnTimeVariance(_minionSpawnTimeVar), numMinions(_numMinions), bIsBoss(isBoss), numCrystalsDrop(_numCrystals + boss_num_crystal_add * bIsBoss), bDefaultDeathBehaviour(defaultDeathBehaviour), hurtAnimation(_hurtAnim), deathAnimation(_deathAnim), Behaviour(&data) {
 	colsOnFrame.reserve(numColsOnFrame);
 	colsOnFrame.emplace(Main::Tag::player, false);
 	colsOnFrame.emplace(Main::Tag::enemy, false);
@@ -17,7 +17,7 @@ Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _dama
 	colsOnFrame.emplace(Main::Tag::wrath, false);
 	isSingleEnemy = ++numEnemies == 1;
     if (!bIsBoss) return;
-    minionSpawnTimer = static_cast<Timer *>(_malloca(sizeof(Timer)));
+    minionSpawnTimer = new Timer();
     minionSpawnTimer->Reset();
     health *= boss_health_multiplier;
     damage *= boss_damage_multiplier;
@@ -30,10 +30,11 @@ Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _dama
 }
 //why does this method exist? well, i originally had constructor parameters for every base enemy class for whether it COULD be a boss or not, since the boss transformations happen in the constructor, so you can't set a base variable before it is constructed, so it was between that, this, and mallocing enemy classes, assigning a bool value for whether it can be a boss, and lazily constructing it. all solutions are ugly but this is undeniably the most scalable solution. HOWEVER, this is obviously an error-prone solution -- what if i call a method from the constructor before the "if(!bIsBoss)" line and it happens to check whether bIsBoss is true and does something to the enemy script? if i don't remember to undo that in this function, it leaves a hard-to-trace error.
 void Enemy::UndoBoss(void) {
-    _freea(minionSpawnTimer);
+    delete minionSpawnTimer;
     health /= boss_health_multiplier;
     damage /= boss_damage_multiplier;
     speed /= boss_speed_multiplier;
+    numCrystalsDrop -= boss_num_crystal_add;
     rb->SetSize(entity->GetSize() / boss_size_increase, true);
     for (int i = 0; i < rb->GetNumNarrowPhaseVertices(); i++) {
         *rb->NarrowPAtI(i) /= boss_size_increase;
@@ -49,7 +50,7 @@ Enemy::~Enemy() {
 void Enemy::SetPlayerDist(void) {
     plrDistSqr = toPlr.SqrMagnitude();
 }
-void Enemy::Move(FVector2 dir) {
+void Enemy::MoveEndFrame(FVector2 dir) {
     if (dir == FVector2::NegInfinity) dir = toPlr.Normalized();
     rb->AddForce(dir * speed);
 }
@@ -87,7 +88,7 @@ void Enemy::AddDebuffTex(int debuff) {
     debuffTexes.emplace(debuff, Debuff(Textures::TextureRect(Textures::InitAnim(debuffPaths.at(debuff)), SDL_Rect{ debuffPos.x, debuffPos.y, debuffSize.x, debuffSize.y }), debuffTexSize));
 }
 void Enemy::OnDamaged(float damageAmount, FVector2 knockbackForce) {
-    if (entity && entity->GetCurAnim() == hurt && !entity->AnimFinished()) return;
+    if (entity && entity->GetCurAnim() == hurtAnimation && !entity->AnimFinished() && hurtAnimation != -1) return;
 #ifdef DEBUG_BUILD
     if (!derivedTakeDamage) ThrowError("derivedTakeDamage of enemy base class has not been assigned in the derived class. please assign it to the base function of TakeDamage(float).");
 #endif
@@ -140,8 +141,17 @@ void Enemy::CollisionCallback(Collision* collision) {
 //it's not as simple as deleting the enemy as soon as the collision callback is called. if you think about it, the collision callback is in the middle of the physics update. so we will be deleting a rigidbody in the middle of the narrow phase function, then trying to access it later on in that same function, and then again in the physics update. so the closest thing we can do is:
 //1: if we need the enemy to appear as though he is deleted as soon as the collision occurs, delete the entity, and destroy the outer behaviour at the start of the next frame
 // or 2: if we don't care about showing the enemy for the single frame in which he is, in this example, dead, then we can simply destroy the enemy at the start of the next frame as we've done here.
-void Enemy::Update(void) {
-    if (!enabled) return;
+bool Enemy::Update(void) {
+    if (health <= .0f) {
+        rb->SetVelocity(FVector2::Zero);
+        entity->SetAnimation(deathAnimation);
+        enabled = false;
+        if (entity->AnimFinished()) {
+            EnemySpawner::DestroyEnemy(enemySpawnNode);
+        }
+        return false;
+    }
+    if (!enabled) return true;
     for (auto& col : colsOnFrame) col.second = false;
     if (entity) {
         curAnim = entity->GetCurAnim();
@@ -150,7 +160,7 @@ void Enemy::Update(void) {
     toPlr = rb->GetPosition().To(Player::GetPosition());
     SetPlayerDist();
     if (bIsBoss && minionSpawnTimer->GetElapsedSeconds() > minionSpawnTime + minionSpawnTimeVariance) {
-        minionSpawnTimer->Reset(Main::GetRandFloat(.0f, minionSpawnTimeVariance * 2.f));
+        minionSpawnTimer->Reset(Main::GetRandFloat(.0f, minionSpawnTime * .5f));
         for (int minionIndex = 0; minionIndex < numMinions; minionIndex++) {
             EnemySpawner::AddEnemy(enemyType, GetPosition(), false);
         }
@@ -171,4 +181,5 @@ void Enemy::Update(void) {
         derivedTakeDamage(Poison::damageAmount);
     }
     Behaviour::Update();
+    return true;
 }

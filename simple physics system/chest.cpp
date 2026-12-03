@@ -24,13 +24,13 @@ Chest::Chest(void) : Behaviour(SubRBData("chest"s, Animations::MakeAnimStrs(numA
 	SetUpdateNode(Main::Updates += [this]() {Update(); });
 	entity->SetNotLoop(opening);
 }
-void Chest::Update(void) {
+bool Chest::Update(void) {
 	Behaviour::Update();
 	if (destroyTimer.GetElapsedSeconds() > max_alive_time) {
 		delete this;
-		return;
+		return false;
 	}
-	if (!entity->AnimFinished(opening)) return;
+	if (!entity->AnimFinished(opening)) return true;
 	new Potion(rb->GetPosition(), Main::GetRandFloat(.0f, 1.f) > .5f ? Potion::PotionType::healthPotion : Potion::PotionType::staminaPotion);
 	delete this;
 }
@@ -50,17 +50,17 @@ void Potion::OnCollision(Collision* collision) {
 		Player::RegenStamina(stamina_add_amount);
 	}
 }
-void Potion::Update(void) {
+bool Potion::Update(void) {
 	if (destroyTimer.GetElapsedSeconds() > max_alive_time) {
 		delete this;
-		return;
+		return false;
 	}
 	Crystal::SetHomeForce(destroy_dist, max_home_time, home_force_add, currentHomeForce, rb, [this]() { collected = true; }, &destroyTimer);
 	if (colOnFrame) {
 		if (!collected) destroyTimer.Reset();
 		collected = true;
 		if (destroyTimer.GetElapsedSeconds() > destroy_time) delete this;
-		return;
+		return false;
 	}
 }
 const std::unordered_map<Potion::PotionType, std::tuple<std::string, const char*>> Potion::potionTypeToName = { { healthPotion, { std::string(health_potion_path), health_potion_path } }, { staminaPotion, { std::string(stamina_potion_path), stamina_potion_path } } };

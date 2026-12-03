@@ -5,7 +5,7 @@
 class Insignia;
 class InsigniaEquipped final: Behaviour {
 private:
-	void Update(void) override;
+	bool Update(void) override;
 	void SetEffectActive(int);
 	void LateUpdate(void);
 	Node<std::function<void(void)>>* lateUpdateNode;

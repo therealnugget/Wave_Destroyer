@@ -15,7 +15,8 @@ void Shop::CreateShopText(TextUI& textUI) {
 	textUI.text = new Text(&textUI.data);
 }
 Shop::Shop(void) {
-	auto startPos = Environment::RandOffScreenPos() - FVector2(static_cast<IntVec2>(shopSize)) * .5f;
+	auto randExtentInput = Environment::GetRandExtentInput();
+	auto startPos = Environment::RandOffScreenPos(randExtentInput == IntVec2::Zero ? IntVec2::One : randExtentInput) - FVector2(static_cast<IntVec2>(shopSize)) * .5f;
 	backgroundNode = Physics::SubStandaloneEnt(Entity::MakeEntity("shop", { "shop_background" }, FVector2::Zero, shopSize, true, Main::RenderType::renderUnder, startPos));
 	foregroundNode = Physics::SubStandaloneEnt(Entity::MakeEntity("shop", { "shop_foreground" }, FVector2::Zero, shopSize, true, Main::RenderType::normal, startPos));
 	foregroundEnt = foregroundNode->value;

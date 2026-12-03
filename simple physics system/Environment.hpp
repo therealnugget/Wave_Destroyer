@@ -20,13 +20,14 @@ private:
 	static void LateUpdate(void);
 	static void Update(void);
 	static void ResetTreePosExtents(void);
-	static IntVec2 GetRandExtentInput(void);
 	static FVector2 lastInpVec;
 	static IntVec2 minTreePos, maxTreePos;
 	static Timer shopTimer;
 	~Environment(void);
 public:
+	static IntVec2 GetRandExtentInput(void);
 	static IntVec2 RandOffScreenPos(void);
+	static IntVec2 RandOffScreenPos(IntVec2 input);
 	static void Init(void);
 	static void OnShopDestroy(void);
 };

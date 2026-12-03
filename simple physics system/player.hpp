@@ -75,6 +75,9 @@ private:
 	static void PlayDirAnim(int animation = -1, IntVec2 = IntVec2(-1, 0));
 	typedef int (*limitFuncDel)(int, int);
 public:
+	static inline RigidBody* GetRigidBody() {
+		return player;
+	}
 	static inline int GetCoins(void) {
 		return coins;
 	}

@@ -5,7 +5,7 @@
 class Ghost final : public Enemy {
 private:
 	void TakeDamage(float damageAmount) override;
-	void Update(void) override;
+	bool Update(void) override;
 	enum GhostAnimation {
 		idle,
 		death,

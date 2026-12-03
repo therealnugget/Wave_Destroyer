@@ -22,7 +22,7 @@ private:
 	float origRenderOffsetX;
 protected:
 	bool enabled;
-	virtual void Update();
+	virtual bool Update();
 	bool colOnFrame;
 	RigidBody* rb;
 	Entity* entity;
@@ -380,11 +380,12 @@ public:
 		renderUnder = 1,
 		renderWhenPaused = 2,
 	};
-	//least significant bit assigned for whether the collider will collide with itself
+	//most significant bit assigned for whether the collider will collide with itself
 	static enum Layer {
 		playerLayer = 0b0110,
 		crystalLayer = 0b0010,
 		enemyLayer = 0b10101,
+		physicalEnemyLayer = 0b10011,
 		playerProjLayer = 0b10000,
 		all = -1,
 	};
@@ -585,6 +586,7 @@ public:
 		return static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * (max - min) + min;
 	}
 	static FVector2 GetRandFVec(FVector2 min, FVector2 max);
+	static FVector2 GetRandScreenPos(void);
 	static IntVec2 GetRandIVec(IntVec2 min, IntVec2 max);
 	template<typename T>
 	static inline std::initializer_list<T> VecToInitList(std::vector<T>& vec) {
@@ -597,6 +599,7 @@ public:
 	static const char * const empty_cc;
 	static const std::initializer_list<const char *> const empty_cc_init;
 private:
+	static constexpr float default_spawn_border = .1f;
 	//order important for bit-wise operations.
 	static enum inpDirection: int {
 		input_down = 0, //0000

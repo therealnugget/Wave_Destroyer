@@ -1,5 +1,6 @@
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\animations.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\animations.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\bat.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\bat.obj
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\blood demon.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\blood demon.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\camera.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\camera.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\chest.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\chest.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\create shapes.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\create shapes.obj
@@ -15,8 +16,11 @@ C:\Users\drago\source\repos\top-down-wave-game\simple physics system\bob.cpp;C:\
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\player.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\physics.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\PlayerProjectile.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\PlayerProjectile.obj
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\shop.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\shop.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\spider.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\spider.obj
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\spinning blade.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\spinning blade.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\textures.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\textures.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\main.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\InsigniaEquipped.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\InsigniaEquipped.obj
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\tower.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\tower.obj
 C:\Users\drago\source\repos\top-down-wave-game\simple physics system\winMgr.cpp;C:\Users\drago\source\repos\top-down-wave-game\simple physics system\x64\Release\winMgr.obj

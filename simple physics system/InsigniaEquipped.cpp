@@ -6,8 +6,8 @@
 void InsigniaEquipped::LateUpdate(void) {
 	rb->SetPosition(Player::GetPosition());
 }
-void InsigniaEquipped::Update(void) {
-	if (!enabled) return;
+bool InsigniaEquipped::Update(void) {
+	if (!enabled) return true;
 	if (pullTimer.GetElapsedSeconds() > (effectTime * bEffectActive + noEffectTime * !bEffectActive)) {
 		pullTimer.Reset();
 		switch (rb->tag) {

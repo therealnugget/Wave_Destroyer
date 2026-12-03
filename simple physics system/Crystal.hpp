@@ -8,7 +8,7 @@
 #include "debug.hpp"
 class Crystal final : public Behaviour {
 private:
-	void Update(void);
+	bool Update(void);
 	typedef enum {
 		idle,
 		collect,
@@ -27,13 +27,22 @@ private:
 	float progressAmount;
 	Timer *crystalHomeTimer;
 	Timer aliveTime;
+	RigidBody* target;
+	std::function<void(void)> OnCollect;
+	inline void CreateTimer(void) {
+		crystalHomeTimer = new Timer();
+		crystalHomeTimer->Reset();
+	}
+	inline void SetInitialForce(Collision *collision = nullptr) {
+		rb->SetVelocity((collision ? collision->GetNormal().Normalized() : FVector2::Random(-FVector2::GetOne(), FVector2::GetOne())) * crystal_out_force);
+	}
 public:
 	typedef enum {
 		blue_crystal = 0,
 		green_crystal = 1,
 		red_crystal = 2,
 	} TypeOfCrystal;
-	static void SetHomeForce(float destroyDist, float maxHomeTime, float addForce, float& currentForce, RigidBody* rigidBody, std::function<void(void)> onCollect, Timer*);
+	static void SetHomeForce(float destroyDist, float maxHomeTime, float addForce, float& currentForce, RigidBody* rigidBody, std::function<void(void)> onCollect, Timer*, RigidBody *target = Player::GetRigidBody());
 	static inline const char* GetCrystalPath(TypeOfCrystal typeOfCrystal) {
 		switch (typeOfCrystal) {
 		case blue_crystal:
@@ -57,14 +66,22 @@ public:
 			return red_crystal_progress;
 		}
 	}
-	Crystal(FVector2 pos, float _progressAmount = -1.f, TypeOfCrystal typeOfCrystal = blue_crystal): crystalInForce(start_in_speed), home(false), progressAmount(_progressAmount == -1.f ? GetProgressAmount(typeOfCrystal) : _progressAmount), Behaviour(SubRBData(GetCrystalPath(typeOfCrystal), Animations::MakeAnimStrs(2, idle, "crystal_spin", collect, "crystal_collect"), FVector2::GetOne() * 1.f * Physics::DefaultSquareVerticesVec, pos, crystal_size, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2::Zero, Main::Tag::crystal, true, [this](Collision* collision) {
+	Crystal(FVector2 pos, float _progressAmount = -1.f, TypeOfCrystal typeOfCrystal = blue_crystal, RigidBody *_target = Player::GetRigidBody(), std::function<void(void)> _OnCollect = nullptr, bool homeByDefault = false) : crystalInForce(start_in_speed), progressAmount(_progressAmount == -1.f ? GetProgressAmount(typeOfCrystal) : _progressAmount), target(_target), home(homeByDefault), Behaviour(SubRBData(GetCrystalPath(typeOfCrystal), Animations::MakeAnimStrs(2, idle, "crystal_spin", collect, "crystal_collect"), FVector2::GetOne() * 1.f * Physics::DefaultSquareVerticesVec, pos, crystal_size, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2::Zero, Main::Tag::crystal, true,
+		[this](Collision* collision) {
 		if (!collision->CompareTag(Main::Tag::playerTrigCrystal) || colOnFrame) return;
 		colOnFrame = true;
 		home = true;
-		crystalHomeTimer = static_cast<Timer *>(_malloca(sizeof(Timer)));
-		crystalHomeTimer->Reset();
-		rb->SetVelocity(collision->GetNormal().Normalized() * crystal_out_force);
-		}, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.0f, false, true, Main::empty_cc_init)) {
+		CreateTimer();
+		SetInitialForce(collision);
+		}
+		, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.0f, false, true, Main::empty_cc_init))
+	{
+		if (!_OnCollect) _OnCollect = [this]() {Player::IncreaseProgress(progressAmount);};
+		if (homeByDefault) {
+			CreateTimer();
+			SetInitialForce();
+		}
+		OnCollect = _OnCollect;
 		entity->SetNotLoop(collect);
 		rb->SetVelocity(FVector2::NormalRandom(FVector2::GetOne() * -1.0f, FVector2::GetOne()) * crystal_out_force * crystal_spawn_force_mult);
 		SetUpdateNode(Main::Updates += [this]() {Update(); });

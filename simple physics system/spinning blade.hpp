@@ -16,7 +16,7 @@ private:
 	static constexpr float spin_speed_mult = 2.f;
 	static const float explosion_damage;
 	void TakeDamage(float damageAmount) override;
-	void Update(void) override;
+	bool Update(void) override;
 	void SetAnim(int);
 	enum SpinAnimation {
 		idle,
@@ -25,7 +25,7 @@ private:
 		attack,
 		numSpinAnims,
 	};
-	static constexpr float attackDistSqr = 12000.f;
+	static constexpr float attackDistSqr = 19000.f;
 	//the chance that one of these enemies will spawn as a boss is (1 / bossChance).
 	static int bossChance;
 public:

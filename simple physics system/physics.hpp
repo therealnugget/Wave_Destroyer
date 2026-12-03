@@ -244,15 +244,6 @@ public:
 	inline static Vector2 GetDirToVec(Main::direction dir) {
 		return const_cast<Vector2>(DirToVec(dir));
 	}
-	//MUST BE STACK FREED AFTER USE. repeats horizontal across horizontal directions, vertical across vertical directions
-	inline static Vector2<T>* GetRepeatingVec(Vector2<T> h, Vector2<T> v) {
-		Vector2<T>* _this = static_cast<Vector2<T> *>(_malloca(sizeof(Vector2<T>) * Main::num_directions));
-		_this[Main::right] = h;
-		_this[Main::left] = h;
-		_this[Main::up] = v;
-		_this[Main::down] = v;
-		return _this;
-	}
 	//the decision between whether you want a per-direction vector size or the same size across all of the directions for that animation
 	union VecDirSize {
 		Vector2<T> globalSize;
@@ -862,6 +853,9 @@ public:
 		return broadPhaseAABB;
 	}
 	inline void ScaleNarrowPVert(float scale) {
+		for (int i = 0; i < numNarrowPhaseVertices; i++) origNarrowPVertices[i] *= scale;
+	}
+	inline void ScaleNarrowPVert(FVector2 scale) {
 		for (int i = 0; i < numNarrowPhaseVertices; i++) origNarrowPVertices[i] *= scale;
 	}
 	inline FVector2* GetNarrowPhaseVertices() {

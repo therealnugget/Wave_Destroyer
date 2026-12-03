@@ -34,4 +34,14 @@ https://hypnobius.itch.io/		->	(N/A, Use these assets for commercial (free or pa
 for
 shop UI
 
+Credits go to:
+https://ruskom.itch.io			->	(https://creativecommons.org/licenses/by/4.0/deed.en, You can use the Licensed Asset to create Public domain and free to use, personal or commercial.)
+for
+moon tower
+
+Credits go to:
+https://zerie.itch.io			->	(You may use these assets in both personal and commercial video game projects.)
+for
+blood monster and blood demon
+
 changes were made to some assets, and all work was built upon.

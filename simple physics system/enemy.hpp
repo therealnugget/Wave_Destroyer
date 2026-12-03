@@ -40,6 +40,9 @@ private:
 	int frameIndex;
 	int numMinions;
 	int enemyType;
+	int hurtAnimation;
+	int deathAnimation;
+	bool bDefaultDeathBehaviour;
 	bool bIsBoss;
 	static std::vector<int> insigniaTagList;
 protected:
@@ -47,6 +50,7 @@ protected:
 	static constexpr int debuffSeparation = 25;
 	static constexpr int default_num_cols_on_frame = 5;
 	static constexpr float boss_size_increase = 2.f;
+	static constexpr float default_spawn_border = .1f;
 	static float knockBack;
 	bool animFinished;
 	float health;
@@ -111,10 +115,10 @@ protected:
 	static bool isSingleEnemy;
 	void SetPlayerDist(void);
 	void EnactDamage(void);
-	void Move(FVector2 = FVector2::NegInfinity);
+	void MoveEndFrame(FVector2 = FVector2::NegInfinity);
 	virtual void CollisionCallback(Collision*);
-	Enemy(SubRBData, IntVec2 = debuffDefaultOffset, float max_health = default_max_health, float damage = default_damage, float selfDamage = default_self_damage, float speed = default_speed, int numColsOnFrame = default_num_cols_on_frame, bool isBoss = false, float _minionSpawnTime = default_minion_spawn_time, float _minionSpawnTimeVar = default_minion_time_var, int _numMinions = default_num_minions, int _numCrystals = default_num_crystal_drop);
-	virtual void Update(void);
+	Enemy(SubRBData, IntVec2 = debuffDefaultOffset, float max_health = default_max_health, float damage = default_damage, float selfDamage = default_self_damage, float speed = default_speed, int numColsOnFrame = default_num_cols_on_frame, bool isBoss = false, float _minionSpawnTime = default_minion_spawn_time, float _minionSpawnTimeVar = default_minion_time_var, int _numMinions = default_num_minions, int _numCrystals = default_num_crystal_drop, bool defaultDeathBehaviour = true, int _hurtAnim = 2, int _deathAnim = 1);
+	virtual bool Update(void);
 	virtual void LateUpdate(void);
 	Node<std::function<void(void)>>* lateUpdateNode;
 	//don't unsubscribe directly; use this method instead.
@@ -123,15 +127,6 @@ protected:
 		Main::LateUpdates -= lateUpdateNode;
 		lateUpdateNode = nullptr;
 	}
-	enum EnemyAnimation {
-		idle,
-		death,
-		hurt,
-		run,
-		walk,
-		jump,
-		numEnemyAnims,
-	};
 	//strange, isn't it? a function that calls from the base class to the most derived class. eù_e
 	std::function<void(float)> derivedTakeDamage;
 public:

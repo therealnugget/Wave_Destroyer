@@ -200,7 +200,7 @@ void Player::LateUpdate(void) {
 			RigidBody* attackRB;
 			Entity* attackEnt;
 			plrAttack = CreatePlayerProjectile(!Main::leftClick ? spear_base_path : sword_base_path, !Main::leftClick ? spear_end_path : sword_end_path, plrAttkPos, spearSize * Main::rightClick + swordSize * Main::leftClick, &attackRB, &attackEnt, mouseDiff.Angle(), mainAttackColor);
-			damage = initDamage * spearDamageMultiplier * !Main::leftClick + initDamage * Main::leftClick;
+			damage = initDamage * (spearDamageMultiplier * !Main::leftClick + Main::leftClick);
 			attackEnt->SetNotLoop(attkSlashAnim);
 			attackRB->SetFricCoef(.0f);
 			attackEnt->SetAnimSpd(attackSlashAnimSpeed);

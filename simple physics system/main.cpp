@@ -50,8 +50,9 @@ Node<int>* Main::setPressed;
 Behaviour::~Behaviour() {
     Physics::DeleteRB(rbNode);
 }
-void Behaviour::Update() {
+bool Behaviour::Update() {
     colOnFrame = false;
+    return true;
 }
 //debugging: remember this is not the only constructor of behaviour
 Behaviour::Behaviour(SubRBData data): colOnFrame(false), enabled(true) {
@@ -231,6 +232,10 @@ void Main::Finalize() {
 //per-component randomness.
 FVector2 Main::GetRandFVec(FVector2 min, FVector2 max) {
     return { GetRandFloat(min.x, max.x), GetRandFloat(min.y, max.y) };
+}
+//get a random point on the screen, with a border that has been defined in Main.
+FVector2 Main::GetRandScreenPos(void) {
+    return Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border);
 }
 //per-component randomness.
 IntVec2 Main::GetRandIVec(IntVec2 min, IntVec2 max) {

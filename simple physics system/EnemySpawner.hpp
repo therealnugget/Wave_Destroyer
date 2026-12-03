@@ -9,7 +9,7 @@ class EnemySpawner final {
 private:
 	static constexpr int spawnFrameInterval = 15;
 	static constexpr float wave_num_enemy_mult = 1.01f;
-	static constexpr float wave_num_enemy_add = 14;
+	static constexpr float wave_num_enemy_add = 10.f;
 	static constexpr float waveTextDisappearTime = 2.f;
 	static int maxEnemies;
 	static int waveIndex;
@@ -40,7 +40,9 @@ public:
 		ghost = 4,
 		spider = 8,
 		spinning_blade = 16,
-		numEnemyTypes = 4,
+		tower = 32,
+		demon = 64,
+		numEnemyTypes = 7,
 	};
 	static Enemy *AddEnemy(int, FVector2 = FVector2::Infinity, bool canBeBoss = true);
 	static void DestroyEnemy(Node<Enemy*>* guy);

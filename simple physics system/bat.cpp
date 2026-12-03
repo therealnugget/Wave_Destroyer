@@ -6,9 +6,8 @@
 #include "camera.hpp"
 static constexpr float batScale = 1.f;
 static constexpr FVector2 batSize = FVector2(16.f * 2.f * batScale, 16.f * 2.f * batScale);
-constexpr static float border = .1f;
 int Bat::bossChance = Enemy::GetDefaultBossChance();
-Bat::Bat(void) : Enemy(SubRBData("bat", Animations::MakeAnimStrs(numBatAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 12.f, 12.f / 16.f) * batScale * Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * border), batSize, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2(-batSize.x * .5f, -batSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, 32.f / 128.f * batSize.x, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 1.5f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)) {
+Bat::Bat(void) : Enemy(SubRBData("bat", Animations::MakeAnimStrs(numBatAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 13.f, 12.f / 16.f) * batScale * Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), batSize, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2(-batSize.x * .5f, -batSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 1.5f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)) {
     entity->SetAnimation(run);
     for (auto& anim : { hurt, death }) {
         entity->SetNotLoop(anim);
@@ -20,18 +19,9 @@ void Bat::TakeDamage(float damageAmount) {
     Enemy::TakeDamage(damageAmount);
     entity->SetAnimation(hurt);
 }
-void Bat::Update(void) {
-    Enemy::Update();
-    if (health <= .0f) {
-        rb->SetVelocity(FVector2::Zero);
-        entity->SetAnimation(death);
-        enabled = false;
-        if (entity->AnimFinished()) {
-            EnemySpawner::DestroyEnemy(enemySpawnNode);
-        }
-        return;
-    }
-    if (curAnim == hurt && !animFinished) return;
+bool Bat::Update(void) {
+    if (!Enemy::Update()) return false;
+    if (curAnim == hurt && !animFinished) return true;
     if (plrDistSqr < attackDistSqr) {
     attack:
         entity->SetAnimation(idle);
@@ -42,7 +32,7 @@ void Bat::Update(void) {
     }
     entity->SetAnimation(run);
 ret:
-    Move();
+    MoveEndFrame();
     touchingEnemy = false;
     entity->SetFlip(toPlr.x < .0f);
 }
