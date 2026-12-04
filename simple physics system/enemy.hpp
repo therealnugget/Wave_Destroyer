@@ -115,7 +115,7 @@ protected:
 	static bool isSingleEnemy;
 	void SetPlayerDist(void);
 	void EnactDamage(void);
-	void MoveEndFrame(FVector2 = FVector2::NegInfinity);
+	void MoveEndFrame(FVector2 = FVector2::NegInfinity, bool setFlip = true);
 	virtual void CollisionCallback(Collision*);
 	Enemy(SubRBData, IntVec2 = debuffDefaultOffset, float max_health = default_max_health, float damage = default_damage, float selfDamage = default_self_damage, float speed = default_speed, int numColsOnFrame = default_num_cols_on_frame, bool isBoss = false, float _minionSpawnTime = default_minion_spawn_time, float _minionSpawnTimeVar = default_minion_time_var, int _numMinions = default_num_minions, int _numCrystals = default_num_crystal_drop, bool defaultDeathBehaviour = true, int _hurtAnim = 2, int _deathAnim = 1);
 	virtual bool Update(void);

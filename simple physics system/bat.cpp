@@ -34,5 +34,4 @@ bool Bat::Update(void) {
 ret:
     MoveEndFrame();
     touchingEnemy = false;
-    entity->SetFlip(toPlr.x < .0f);
 }

@@ -77,7 +77,7 @@ bool SpinningBlade::Update(void) {
     }
     SetAnim(idle);
 ret:
-    MoveEndFrame((toPlr * toPlrScale + toPlr.Perpendicular() * (1.f - toPlrScale)).Normalized());
+    MoveEndFrame((toPlr * toPlrScale + toPlr.Perpendicular() * (1.f - toPlrScale)).Normalized(), false);
     toPlrScale += toPlrScaleDecreaseSpd * Main::DeltaTime();
     touchingEnemy = false;
     if (!entity) return true;

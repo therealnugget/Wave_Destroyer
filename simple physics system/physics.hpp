@@ -144,6 +144,9 @@ public:
 	inline float SqrMagnitude() {
 		return x * x + y * y;
 	}
+	static inline const Vector2 Clamp(Vector2 x, Vector2 min, Vector2 max) {
+		return Vector2::Min(Vector2::Max(x, min), max);
+	}
 	inline static Vector2 Min(Vector2<T> a, Vector2<T> b) {
 		return Vector2<T>(fminf(a.x, b.x), fminf(a.y, b.y));
 	}
@@ -923,6 +926,9 @@ private:
 	FVector2 friction;
 	FVector2 pastPosition;
 public:
+	inline int_fast64_t GetLayer() {
+		return layer;
+	}
 	inline rbList* GetCacheNodeRef() {
 		return cacheNodeRef;
 	}

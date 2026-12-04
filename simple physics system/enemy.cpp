@@ -50,9 +50,11 @@ Enemy::~Enemy() {
 void Enemy::SetPlayerDist(void) {
     plrDistSqr = toPlr.SqrMagnitude();
 }
-void Enemy::MoveEndFrame(FVector2 dir) {
+void Enemy::MoveEndFrame(FVector2 dir, bool setFlip) {
     if (dir == FVector2::NegInfinity) dir = toPlr.Normalized();
     rb->AddForce(dir * speed);
+    if (!setFlip) return;
+    entity->SetFlip(toPlr.x < .0f);
 }
 void Enemy::EnactDamage(void) {
     if (!GetDebuffActive(confused)) {

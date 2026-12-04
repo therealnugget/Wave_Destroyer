@@ -22,7 +22,7 @@ int EnemySpawner::progressionIndex = -1;
 Text::TextData EnemySpawner::textData;
 float EnemySpawner::minPlrDist = FLT_MAX;
 Enemy* EnemySpawner::closestEnemy;
-const std::vector<int> EnemySpawner::enemyTypeProgression = { bob, bat, bob | bat, ghost, spinning_blade, spider };
+const std::vector<int> EnemySpawner::enemyTypeProgression = { tower, bob, bat, bob | bat, ghost, spinning_blade, spider };
 void EnemySpawner::DestroyWaveText(void) {
 	delete waveTextTimer;
 	waveTextTimer = nullptr;

@@ -57,5 +57,4 @@ ret:
     MoveEndFrame();
     lastFramePlrClose = bPlrClose;
     touchingEnemy = false;
-    entity->SetFlip(toPlr.x < .0f);
 }

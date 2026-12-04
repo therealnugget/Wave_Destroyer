@@ -385,7 +385,6 @@ public:
 		playerLayer = 0b0110,
 		crystalLayer = 0b0010,
 		enemyLayer = 0b10101,
-		physicalEnemyLayer = 0b10011,
 		playerProjLayer = 0b10000,
 		all = -1,
 	};

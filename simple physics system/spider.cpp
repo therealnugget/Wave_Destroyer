@@ -46,5 +46,4 @@ ret:
     MoveEndFrame();
     lastFramePlrAvoid = avoiding;
     touchingEnemy = false;
-    entity->SetFlip(toPlr.x < .0f);
 }
