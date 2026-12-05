@@ -265,6 +265,7 @@ struct Vector2<int> {
 public:
 	int x, y;
 	constexpr Vector2(int _x, int _y) : x(_x), y(_y) {}
+	constexpr Vector2(SDL_Rect rect) : x(rect.x), y(rect.y) {}
 	constexpr Vector2(float _x, float _y) : x(static_cast<int>(_x)), y(static_cast<int>(_y)) {}
 	Vector2(FVector2 v) : x(static_cast<int>(v.x)), y(static_cast<int>(v.y)) {}
 	Vector2() : x(.0f), y(.0f) {}
@@ -360,6 +361,9 @@ public:
 	ret:
 		return *this;
 	}
+	inline Vector2 To(Vector2 to) {
+		return to - *this;
+	}
 	static inline const Vector2 Clamp(Vector2 x, Vector2 min, Vector2 max) {
 		return Vector2::Min(Vector2::Max(x, min), max);
 	}
@@ -454,14 +458,14 @@ struct SubRBData {
 private:
 	const static std::initializer_list<FVector2> DefaultSquareVerticesAsList;
 public:
-	SubRBData(std::string _basePath = Main::empty_string, std::vector<const char*> _animPaths = std::vector<const char*>(), std::vector<FVector2> _narrowPhaseVertices = DefaultSquareVerticesAsList, FVector2 _startPos = FVector2::Zero, IntVec2 _size = IntVec2::One, std::initializer_list<FVector2> _centreOfRot = std::initializer_list<FVector2>(), FVector2 _centreOfRotNPVert = FVector2::Zero, IntVec2 _renderOffset = IntVec2::Zero, int _tag = -1, bool isAffectedByCam = true, std::function<void(Collision*)> _collisionCallback = nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> _imageSizes = std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool> _isGlobalSize = std::unordered_map<std::string, bool>(), FVector2 _initVel = FVector2::Zero, float _angle = .0f, float _mass = 1.f, bool _moveable = true, bool _isTrigger = false, std::initializer_list<const char*> _endPaths = std::initializer_list<const char*>(), bool _createEntity = true, float _renderOffsetChangeX = .0f, int_fast64_t _layer = Main::Layer::playerLayer, bool _neverSleep = false, Main::RenderType _renderUnder = Main::RenderType::normal, SDL_Color _color = SDL_Color(255, 255, 255, 255)) : basePath(_basePath), animPaths(_animPaths), narrowPhaseVertices(_narrowPhaseVertices), startPos(_startPos), size(_size), centreOfRot(_centreOfRot), centreOfRotNPVert(_centreOfRotNPVert), renderOffset(_renderOffset), tag(_tag), collisionCallback(_collisionCallback), imageSizes(_imageSizes), isGlobalSize(_isGlobalSize), initVel(_initVel), angle(_angle), mass(_mass), moveable(_moveable), isTrigger(_isTrigger), endPaths(_endPaths), createEntity(_createEntity), renderOffsetChangeX(_renderOffsetChangeX), layer(_layer), bAffectedByCam(isAffectedByCam), renderType(_renderUnder), color(_color) {};
+	SubRBData(std::string _basePath = Main::empty_string, std::vector<const char*> _animPaths = std::vector<const char*>(), std::vector<FVector2> _narrowPhaseVertices = DefaultSquareVerticesAsList, FVector2 _startPos = FVector2::Zero, IntVec2 _size = IntVec2::One, SDL_Point _centreOfRot = {0, 0}, FVector2 _centreOfRotNPVert = FVector2::Zero, IntVec2 _renderOffset = IntVec2::Zero, int _tag = -1, bool isAffectedByCam = true, std::function<void(Collision*)> _collisionCallback = nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> _imageSizes = std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool> _isGlobalSize = std::unordered_map<std::string, bool>(), FVector2 _initVel = FVector2::Zero, float _angle = .0f, float _mass = 1.f, bool _moveable = true, bool _isTrigger = false, std::initializer_list<const char*> _endPaths = std::initializer_list<const char*>(), bool _createEntity = true, float _renderOffsetChangeX = .0f, int_fast64_t _layer = Main::Layer::playerLayer, bool _neverSleep = false, Main::RenderType _renderUnder = Main::RenderType::normal, SDL_Color _color = SDL_Color(255, 255, 255, 255)) : basePath(_basePath), animPaths(_animPaths), narrowPhaseVertices(_narrowPhaseVertices), startPos(_startPos), size(_size), centreOfRot(_centreOfRot), centreOfRotNPVert(_centreOfRotNPVert), renderOffset(_renderOffset), tag(_tag), collisionCallback(_collisionCallback), imageSizes(_imageSizes), isGlobalSize(_isGlobalSize), initVel(_initVel), angle(_angle), mass(_mass), moveable(_moveable), isTrigger(_isTrigger), endPaths(_endPaths), createEntity(_createEntity), renderOffsetChangeX(_renderOffsetChangeX), layer(_layer), bAffectedByCam(isAffectedByCam), renderType(_renderUnder), color(_color) {};
 	SDL_Color color;
 	std::string basePath;
 	std::vector<const char*> animPaths;
 	std::vector<FVector2> narrowPhaseVertices;
 	FVector2 startPos;
 	IntVec2 size;
-	std::initializer_list<FVector2> centreOfRot;
+	SDL_Point centreOfRot;
 	FVector2 centreOfRotNPVert;
 	IntVec2 renderOffset;
 	int tag;
@@ -486,7 +490,7 @@ private:
 	SDL_Texture* texture;
 	float angle;
 	SDL_RendererFlip flip;
-	SDL_Point* centreOfRotation;
+	SDL_Point centreOfRotation;
 	bool bAffectedByCam;
 	Main::RenderType renderType;
 	SDL_Color color;
@@ -507,7 +511,7 @@ public:
 	}
 	//last boolean argument of image sizes is whether you're using the per-component size
 	//would be more efficient to have "image sizes" and "is global sizes" as one map, but it is more readable & maintainable to separate them into two.
-	Entity(SubRBData *data) : angle(data->angle), flip(SDL_FLIP_NONE), renderOffset(data->renderOffset), renderOffsetChangeX(data->renderOffsetChangeX), bAffectedByCam(data->bAffectedByCam), renderType(data->renderType), color(data->color), Animator() {
+	Entity(SubRBData *data) : angle(data->angle), flip(SDL_FLIP_NONE), renderOffset(data->renderOffset), renderOffsetChangeX(data->renderOffsetChangeX), bAffectedByCam(data->bAffectedByCam), renderType(data->renderType), color(data->color), centreOfRotation(data->centreOfRot), Animator() {
 		/*
 		used values:
 		float _angle
@@ -519,7 +523,6 @@ public:
 		IntVec2 _renderOffset
 		std::initializer_list<const char*>& dirPaths
 		float renderOffsetChangeX*/
-		centreOfRotation = new SDL_Point;
 		rect = new SDL_Rect;
 #ifdef DEBUG_BUILD
 		Assert(data->size.x >= .0f, "size on the x cannot be less than zero");
@@ -565,8 +568,10 @@ public:
 			delete std::get<IntVec2*>(imageSizes[i]);
 		}
 		delete imageSizes;
-		delete centreOfRotation;
 		delete rect;
+	}
+	inline SDL_Rect* GetRectAddr(void) {
+		return rect;
 	}
 	inline void SetRectPosition(IntVec2 pos) {
 		rect->x = pos.x;
@@ -574,6 +579,9 @@ public:
 	}
 	inline IntVec2 GetRectPosition(void) {
 		return { rect->x, rect->y };
+	}
+	inline void SetAngle(float _angle) {
+		angle = _angle;
 	}
 	inline void SetTexture(SDL_Texture* tex) {
 		texture = tex;
@@ -797,13 +805,7 @@ public:
 		if (data->createEntity) {
 			entity = new Entity(data);
 			newPosition.IntoRectXY(entity->rect);
-			if (data->centreOfRot.size()) {
-				memset(entity->centreOfRotation, 0, sizeof(SDL_Point));
-			}
-			else {
-				entity->centreOfRotation->x = data->size.x / 2;
-				entity->centreOfRotation->y = data->size.y / 2;
-			}
+			entity->centreOfRotation = { data->size.x / 2 , data->size.y / 2 };
 		}
 		else entity = nullptr;
 		SetInitCOR();
@@ -1063,7 +1065,7 @@ public:
 	static inline rbList* GetEntHead() {
 		return entityHead;
 	}
-	static Node<RigidBody*>* SubscribeEntity(const std::string& basePath, const std::vector<const char*>& animPaths, std::vector<FVector2> narrowPhaseVertices = Physics::DefaultSquareVerticesAsList, FVector2 startPos = FVector2::Zero, IntVec2 size = IntVec2::One, std::initializer_list<FVector2> _centreOfRot = std::initializer_list<FVector2>(), FVector2 _centreOfRotNPVert = FVector2::Zero, IntVec2 _renderOffset = IntVec2::Zero, int tag = -1, bool affectedByCam = true, std::function<void(Collision *)> collisionCallback = nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> imageSizes = std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool> isGlobalSize = std::unordered_map<std::string, bool>(), FVector2 initVel = FVector2::Zero, float angle = .0f, float mass = 1.f, bool moveable = true, bool isTrigger = false, const std::initializer_list<const char*>& endPaths = std::initializer_list<const char*>());
+	static Node<RigidBody*>* SubscribeEntity(const std::string& basePath, const std::vector<const char*>& animPaths, std::vector<FVector2> narrowPhaseVertices = Physics::DefaultSquareVerticesAsList, FVector2 startPos = FVector2::Zero, IntVec2 size = IntVec2::One, SDL_Point _centreOfRot = SDL_Point(), FVector2 _centreOfRotNPVert = FVector2::Zero, IntVec2 _renderOffset = IntVec2::Zero, int tag = -1, bool affectedByCam = true, std::function<void(Collision *)> collisionCallback = nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> imageSizes = std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool> isGlobalSize = std::unordered_map<std::string, bool>(), FVector2 initVel = FVector2::Zero, float angle = .0f, float mass = 1.f, bool moveable = true, bool isTrigger = false, const std::initializer_list<const char*>& endPaths = std::initializer_list<const char*>());
 	static Node<RigidBody*>* SubscribeEntity(SubRBData *);
 	static Node<RigidBody*> *SubscribeEntity(RigidBody *);
 	static Node<Entity*>* SubStandaloneEnt(Entity*, bool addAtTail = false);
@@ -1072,7 +1074,8 @@ public:
 	static void DeleteRB(rbList*);
 	static Node<RigidBody*>* StandaloneRB(IntVec2 size = IntVec2::One, FVector2 startPos = FVector2::Zero, int tag = -1, bool affectedByCam = true, CollisionCallback collisionCallback = nullptr, int_fast64_t layer = Main::Layer::playerLayer, bool isTrigger = true, float mass = 1.f, bool moveable = true, FVector2 _centreOfRotNPVert = FVector2::Zero, FVector2 initVel = FVector2::Zero, float angle = .0f);
 	static void Finalize(void);
-	static void SetRealPos(SDL_Rect* rect, Entity*, FVector2 origPos, bool = true);
+	static void SetRealPos(SDL_Rect* rect, Entity*, FVector2 origPos, bool useRenderOffset = true);
+	static IntVec2 GetRealPos(Entity*, FVector2 origPos, bool useRenderOffset = true);
 	static void ProcessTexs(void);
 	static void Update(float dt);
 	static void PauseUpdate(float dt);

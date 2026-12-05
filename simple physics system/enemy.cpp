@@ -9,7 +9,7 @@ bool Enemy::isSingleEnemy = true;
 float Enemy::knockBack = 10.f;
 std::vector<int> Enemy::insigniaTagList;
 const std::unordered_map<int, const char*> Enemy::debuffPaths = { {confused, "question mark/question mark"}, {poisoned, "poison/poison debuff"} };
-Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _damage, float _selfDamage, float _speed, int _numColsOnFrame, bool isBoss, float _minionSpawnTime, float _minionSpawnTimeVar, int _numMinions, int _numCrystals, bool defaultDeathBehaviour, int _hurtAnim, int _deathAnim): frameIndex(0), _debuffActive(0), debuffImgOffset(debuffOffset), numColsOnFrame(_numColsOnFrame), speed(_speed), damage(_damage), selfDamage(_selfDamage), lateUpdateNode(nullptr), health(max_health), minionSpawnTime(_minionSpawnTime), minionSpawnTimeVariance(_minionSpawnTimeVar), numMinions(_numMinions), bIsBoss(isBoss), numCrystalsDrop(_numCrystals + boss_num_crystal_add * bIsBoss), bDefaultDeathBehaviour(defaultDeathBehaviour), hurtAnimation(_hurtAnim), deathAnimation(_deathAnim), Behaviour(&data) {
+Enemy::Enemy(SubRBData data, IntVec2 debuffOffset, float max_health, float _damage, float _selfDamage, float _speed, int _numColsOnFrame, bool isBoss, float _minionSpawnTime, float _minionSpawnTimeVar, int _numMinions, int _numCrystals, bool defaultDeathBehaviour, int _hurtAnim, int _deathAnim, float _deathAnimSpeed) : frameIndex(0), _debuffActive(0), debuffImgOffset(debuffOffset), numColsOnFrame(_numColsOnFrame), speed(_speed), damage(_damage), selfDamage(_selfDamage), lateUpdateNode(nullptr), health(max_health), minionSpawnTime(_minionSpawnTime), minionSpawnTimeVariance(_minionSpawnTimeVar), numMinions(_numMinions), bIsBoss(isBoss), numCrystalsDrop(_numCrystals + (static_cast<float>(_numCrystals) * boss_num_crystal_multiplier * bIsBoss)), bDefaultDeathBehaviour(defaultDeathBehaviour), hurtAnimation(_hurtAnim), deathAnimation(_deathAnim), deathAnimSpeed(_deathAnimSpeed), Behaviour(&data) {
 	colsOnFrame.reserve(numColsOnFrame);
 	colsOnFrame.emplace(Main::Tag::player, false);
 	colsOnFrame.emplace(Main::Tag::enemy, false);
@@ -34,7 +34,7 @@ void Enemy::UndoBoss(void) {
     health /= boss_health_multiplier;
     damage /= boss_damage_multiplier;
     speed /= boss_speed_multiplier;
-    numCrystalsDrop -= boss_num_crystal_add;
+    numCrystalsDrop = static_cast<float>(numCrystalsDrop) / boss_num_crystal_multiplier;
     rb->SetSize(entity->GetSize() / boss_size_increase, true);
     for (int i = 0; i < rb->GetNumNarrowPhaseVertices(); i++) {
         *rb->NarrowPAtI(i) /= boss_size_increase;
@@ -143,10 +143,12 @@ void Enemy::CollisionCallback(Collision* collision) {
 //it's not as simple as deleting the enemy as soon as the collision callback is called. if you think about it, the collision callback is in the middle of the physics update. so we will be deleting a rigidbody in the middle of the narrow phase function, then trying to access it later on in that same function, and then again in the physics update. so the closest thing we can do is:
 //1: if we need the enemy to appear as though he is deleted as soon as the collision occurs, delete the entity, and destroy the outer behaviour at the start of the next frame
 // or 2: if we don't care about showing the enemy for the single frame in which he is, in this example, dead, then we can simply destroy the enemy at the start of the next frame as we've done here.
-bool Enemy::Update(void) {
+bool Enemy::Update(std::function<void(void)> onDeath) {
     if (health <= .0f) {
         rb->SetVelocity(FVector2::Zero);
         entity->SetAnimation(deathAnimation);
+        entity->SetAnimSpd(deathAnimSpeed);
+        if (onDeath && enabled) onDeath();
         enabled = false;
         if (entity->AnimFinished()) {
             EnemySpawner::DestroyEnemy(enemySpawnNode);

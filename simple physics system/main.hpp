@@ -16,18 +16,29 @@ typedef Vector2<float> FVector2;
 typedef Vector2<int> IntVec2;
 struct SubRBData;
 struct Entity;
+class StandaloneEntityBehaviour {
+private:
+	Node<std::function<void(void)>>* updateNode;
+protected:
+	virtual bool Update(void) = 0;
+	Node<Entity*>* entityNode;
+	Entity* entity;
+	virtual ~StandaloneEntityBehaviour(void);
+public:
+	StandaloneEntityBehaviour(Entity* data);
+};
 class Behaviour {
 private:
 	rbList* rbNode;
 	float origRenderOffsetX;
 protected:
 	bool enabled;
-	virtual bool Update();
+	virtual bool Update(std::function<void(void)> onDeath = nullptr);
 	bool colOnFrame;
 	RigidBody* rb;
 	Entity* entity;
 	void SetUpdateNode(Node<std::function<void(void)>>*);
-	virtual ~Behaviour();
+	virtual ~Behaviour(void);
 public:
 	Behaviour(SubRBData);
 	Behaviour(SubRBData *, bool subscribeUpdate = false);

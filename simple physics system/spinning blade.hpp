@@ -16,7 +16,7 @@ private:
 	static constexpr float spin_speed_mult = 2.f;
 	static const float explosion_damage;
 	void TakeDamage(float damageAmount) override;
-	bool Update(void) override;
+	bool Update(std::function<void(void)> onDeath = nullptr) override;
 	void SetAnim(int);
 	enum SpinAnimation {
 		idle,

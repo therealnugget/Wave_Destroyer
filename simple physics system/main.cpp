@@ -47,10 +47,19 @@ bool Main::pressedModKey[NUM_MOD_KEYS];
 static int currentKeyPressed;
 static bool quit;
 Node<int>* Main::setPressed;
+StandaloneEntityBehaviour::StandaloneEntityBehaviour(Entity* data) {
+    entityNode = Physics::SubStandaloneEnt(data);
+    entity = entityNode->value;
+    updateNode = (Main::Updates += [this]() { Update(); });
+}
+StandaloneEntityBehaviour::~StandaloneEntityBehaviour(void) {
+    Main::Updates -= updateNode;
+    Physics::UnsubStandaloneEnt(entityNode);
+}
 Behaviour::~Behaviour() {
     Physics::DeleteRB(rbNode);
 }
-bool Behaviour::Update() {
+bool Behaviour::Update(std::function<void(void)> onDeath) {
     colOnFrame = false;
     return true;
 }

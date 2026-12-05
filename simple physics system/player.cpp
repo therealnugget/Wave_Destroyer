@@ -150,7 +150,7 @@ void Player::Init(void) {
 	crystalData.createEntity = false;
 	crystalCollider = Physics::SubscribeEntity(&crystalData);
 	crystalColliderRb = crystalCollider->value;
-	plrBehaviour = new Behaviour(SubRBData("main/Char_Sprites", Animations::MakeAnimStrs(numAnims, idle, "idle", run, "run", attack, "attack", hit, "hit"), static_cast<FVector2>(playerCollider) * Physics::DefaultSquareVerticesVec, defPlrPos, playerSize, std::initializer_list<FVector2>(), FVector2::Zero, -playerSize * .5f, Main::Tag::player, true, nullptr));
+	plrBehaviour = new Behaviour(SubRBData("main/Char_Sprites", Animations::MakeAnimStrs(numAnims, idle, "idle", run, "run", attack, "attack", hit, "hit"), static_cast<FVector2>(playerCollider) * Physics::DefaultSquareVerticesVec, defPlrPos, playerSize, SDL_Point(), FVector2::Zero, -playerSize * .5f, Main::Tag::player, true, nullptr));
 	plrNode = plrBehaviour->rbNode;
 	player = plrNode->value;
 	immuneTimer = Timer();
@@ -179,7 +179,7 @@ void Player::Init(void) {
 	constexpr float border = .05f;
 	constexpr float invBorder = 1.f - border;
 	//don't use createshapes using first param as numshapes here, because we need to randomize the positions.
-	for (int i = 0; i < numShapes; i++) Shapes::CreateShapes(1, /*Main::halfDisplaySize + FVector2::GetRight() * (100.f + (static_cast<float>(static_cast<bool>(i & 1)) * 2.f - 1.f) * static_cast<float>(i) * .5f * shapeSize.x)*/Main::GetRandFVec(static_cast<const FVector2>(static_cast<FVector2>(Main::DisplaySize) * border), Main::DisplaySize * invBorder), shapeSize, scaleFact, Shapes::blueSqr, std::initializer_list<FVector2>(), FVector2::Zero, -shapeSize * .5f, false);//nb: this line isn't causing the current error
+	for (int i = 0; i < numShapes; i++) Shapes::CreateShapes(1, /*Main::halfDisplaySize + FVector2::GetRight() * (100.f + (static_cast<float>(static_cast<bool>(i & 1)) * 2.f - 1.f) * static_cast<float>(i) * .5f * shapeSize.x)*/Main::GetRandFVec(static_cast<const FVector2>(static_cast<FVector2>(Main::DisplaySize) * border), Main::DisplaySize * invBorder), shapeSize, scaleFact, Shapes::blueSqr, SDL_Point(), FVector2::Zero, -shapeSize * .5f, false);//nb: this line isn't causing the current error
 }
 static constexpr float playerAttackSizeMult = 1.2f;
 static constexpr float playerAttackOut = .2f;
@@ -218,7 +218,7 @@ void Player::LateUpdate(void) {
 	}
 }
 rbList *Player::CreatePlayerProjectile(std::string basePath, const char* endPath, IntVec2 position, IntVec2 size, RigidBody **outRB, Entity ** outEnt, float rotation, SDL_Color color) {
-	auto data = SubRBData(basePath, { endPath }, Physics::DefaultSquareVerticesVec, position, size, std::initializer_list<FVector2>(), FVector2::Zero, size * -.5f, Main::Tag::playerAttack, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, rotation, 1.f, true, true, { Main::empty_cc }, true, .0f, Main::Layer::playerProjLayer, false, Main::normal, color);
+	auto data = SubRBData(basePath, { endPath }, Physics::DefaultSquareVerticesVec, position, size, SDL_Point(), FVector2::Zero, size * -.5f, Main::Tag::playerAttack, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, rotation, 1.f, true, true, { Main::empty_cc }, true, .0f, Main::Layer::playerProjLayer, false, Main::normal, color);
 	auto node = Physics::SubscribeEntity(&data);
 	if (outRB) *outRB = node->value;
 	if (outEnt) {

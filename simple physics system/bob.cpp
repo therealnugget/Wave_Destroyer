@@ -9,7 +9,7 @@
 static constexpr float bobScale = 1.f;
 static constexpr FVector2 bobSize = FVector2(172.f * 2.f * bobScale, 172.f * bobScale);
 int SwordGuy::bossChance = Enemy::GetDefaultBossChance();
-SwordGuy::SwordGuy() : attackDecide(false), attackDecision(Main::GetRandInt(overhead, swing, dash)), Enemy(SubRBData("sword guy", Animations::MakeAnimStrs(numSGAnims, idle, "idle", overhead, "overhead", swing, "swing", death, "death", dash, "dash", hurt, "hurt", run, "run", walk, "walk", jump, "jump"), FVector2(13.f / 128.f, 24.f / 64.f)* bobScale* Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), bobSize, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2(-bobSize.x * .5f, -bobSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, 32.f / 128.f * bobSize.x, Main::Layer::enemyLayer), Enemy::GetDefaultDebugOffset(), Enemy::GetDefaultMaxHealth(), Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)) {
+SwordGuy::SwordGuy() : attackDecide(false), attackDecision(Main::GetRandInt(overhead, swing, dash)), Enemy(SubRBData("sword guy", Animations::MakeAnimStrs(numSGAnims, idle, "idle", overhead, "overhead", swing, "swing", death, "death", dash, "dash", hurt, "hurt", run, "run", walk, "walk", jump, "jump"), FVector2(13.f / 128.f, 24.f / 64.f)* bobScale* Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), bobSize, SDL_Point(), FVector2::Zero, IntVec2(-bobSize.x * .5f, -bobSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, 32.f / 128.f * bobSize.x, Main::Layer::enemyLayer), Enemy::GetDefaultDebugOffset(), Enemy::GetDefaultMaxHealth(), Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)) {
     entity->SetAnimation(run);
     for (auto& anim : { hurt, overhead, swing, dash, death }) {
         entity->SetNotLoop(anim);
@@ -43,7 +43,7 @@ void SwordGuy::CheckResetAttackDecision(void) {
     register auto inc = (attackDecision + 1) % (dash + 1);
     attackDecision = inc + overhead * (inc == 0);
 }
-bool SwordGuy::Update(void) {
+bool SwordGuy::Update(std::function<void(void)> onDeath) {
     if (!Enemy::Update()) return false;
     if (curAnim == hurt && !animFinished) goto ret;
     if (curAnim == dash) {

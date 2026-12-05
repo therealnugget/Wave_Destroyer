@@ -7,7 +7,7 @@
 static constexpr FVector2 ghostSize = FVector2(16.f * 2.f, 16.f * 2.f);
 float Ghost::initSpeed;
 int Ghost::bossChance = Enemy::GetDefaultBossChance();
-Ghost::Ghost(void) : Enemy(SubRBData("ghost", Animations::MakeAnimStrs(numGhostAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 12.f, 12.f / 16.f)* Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), ghostSize, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2(-ghostSize.x * .5f, -ghostSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + -1.f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)), avoidanceTimer(Timer(speed_mul_teleport_time + .05f, true)), lastFramePlrClose(false) {
+Ghost::Ghost(void) : Enemy(SubRBData("ghost", Animations::MakeAnimStrs(numGhostAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 12.f, 12.f / 16.f)* Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), ghostSize, SDL_Point(), FVector2::Zero, IntVec2(-ghostSize.x * .5f, -ghostSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + -1.f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance)), avoidanceTimer(Timer(speed_mul_teleport_time + .05f, true)), lastFramePlrClose(false) {
     initSpeed = speed;
     entity->SetAnimation(run);
     for (auto& anim : { hurt, death }) {
@@ -20,7 +20,7 @@ void Ghost::TakeDamage(float damageAmount) {
     Enemy::TakeDamage(damageAmount);
     entity->SetAnimation(hurt);
 }
-bool Ghost::Update(void) {
+bool Ghost::Update(std::function<void(void)> onDeath) {
     if (!Enemy::Update()) return false;
     bool bPlrClose = plrDistSqr < avoidanceDistSqr;
     if (entity->GetCurAnim() == death) {

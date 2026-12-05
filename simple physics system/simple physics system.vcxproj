@@ -153,6 +153,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="animations.cpp" />
+    <ClCompile Include="arrow.cpp" />
     <ClCompile Include="bat.cpp" />
     <ClCompile Include="blood demon.cpp" />
     <ClCompile Include="camera.cpp" />
@@ -182,6 +183,7 @@
   <ItemGroup>
     <ClInclude Include="animations.hpp" />
     <ClInclude Include="array.hpp" />
+    <ClInclude Include="arrow.hpp" />
     <ClInclude Include="bat.hpp" />
     <ClInclude Include="blood demon.hpp" />
     <ClInclude Include="camera.hpp" />

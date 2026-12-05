@@ -66,7 +66,7 @@ public:
 			return red_crystal_progress;
 		}
 	}
-	Crystal(FVector2 pos, float _progressAmount = -1.f, TypeOfCrystal typeOfCrystal = blue_crystal, RigidBody *_target = Player::GetRigidBody(), std::function<void(void)> _OnCollect = nullptr, bool homeByDefault = false) : crystalInForce(start_in_speed), progressAmount(_progressAmount == -1.f ? GetProgressAmount(typeOfCrystal) : _progressAmount), target(_target), home(homeByDefault), Behaviour(SubRBData(GetCrystalPath(typeOfCrystal), Animations::MakeAnimStrs(2, idle, "crystal_spin", collect, "crystal_collect"), FVector2::GetOne() * 1.f * Physics::DefaultSquareVerticesVec, pos, crystal_size, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2::Zero, Main::Tag::crystal, true,
+	Crystal(FVector2 pos, float _progressAmount = -1.f, TypeOfCrystal typeOfCrystal = blue_crystal, RigidBody *_target = Player::GetRigidBody(), std::function<void(void)> _OnCollect = nullptr, bool homeByDefault = false) : crystalInForce(start_in_speed), progressAmount(_progressAmount == -1.f ? GetProgressAmount(typeOfCrystal) : _progressAmount), target(_target), home(homeByDefault), Behaviour(SubRBData(GetCrystalPath(typeOfCrystal), Animations::MakeAnimStrs(2, idle, "crystal_spin", collect, "crystal_collect"), FVector2::GetOne() * 1.f * Physics::DefaultSquareVerticesVec, pos, crystal_size, SDL_Point(), FVector2::Zero, IntVec2::Zero, Main::Tag::crystal, true,
 		[this](Collision* collision) {
 		if (!collision->CompareTag(Main::Tag::playerTrigCrystal) || colOnFrame) return;
 		colOnFrame = true;

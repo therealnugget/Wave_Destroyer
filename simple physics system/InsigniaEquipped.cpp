@@ -6,7 +6,7 @@
 void InsigniaEquipped::LateUpdate(void) {
 	rb->SetPosition(Player::GetPosition());
 }
-bool InsigniaEquipped::Update(void) {
+bool InsigniaEquipped::Update(std::function<void(void)> onDeath) {
 	if (!enabled) return true;
 	if (pullTimer.GetElapsedSeconds() > (effectTime * bEffectActive + noEffectTime * !bEffectActive)) {
 		pullTimer.Reset();

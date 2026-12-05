@@ -19,12 +19,12 @@ void ChestSpawner::Update(void) {
 	RandomizeTimer();
 	new Chest();
 }
-Chest::Chest(void) : Behaviour(SubRBData("chest"s, Animations::MakeAnimStrs(numAnims, idle, "idle", opening, "opening"), static_cast<FVector2>(chest_collider_size) * Physics::DefaultSquareVerticesVec, Main::GetRandFVec(Camera::GetCamExtentWorld(-1.f), Camera::GetCamExtentWorld(1.f)), chest_size, std::initializer_list<FVector2>(), FVector2::Zero, -chest_size * .5f, Main::Tag::chest, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0f, 1.f, false, false, { "right" }, true, .0f, Main::Layer::all)) {
+Chest::Chest(void) : Behaviour(SubRBData("chest"s, Animations::MakeAnimStrs(numAnims, idle, "idle", opening, "opening"), static_cast<FVector2>(chest_collider_size) * Physics::DefaultSquareVerticesVec, Main::GetRandFVec(Camera::GetCamExtentWorld(-1.f), Camera::GetCamExtentWorld(1.f)), chest_size, SDL_Point(), FVector2::Zero, -chest_size * .5f, Main::Tag::chest, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0f, 1.f, false, false, { "right" }, true, .0f, Main::Layer::all)) {
 	rb->SetCollisionCallback([this](Collision* col) {OnCollision(col); });
 	SetUpdateNode(Main::Updates += [this]() {Update(); });
 	entity->SetNotLoop(opening);
 }
-bool Chest::Update(void) {
+bool Chest::Update(std::function<void(void)> onDeath) {
 	Behaviour::Update();
 	if (destroyTimer.GetElapsedSeconds() > max_alive_time) {
 		delete this;
@@ -50,7 +50,7 @@ void Potion::OnCollision(Collision* collision) {
 		Player::RegenStamina(stamina_add_amount);
 	}
 }
-bool Potion::Update(void) {
+bool Potion::Update(std::function<void(void)> onDeath) {
 	if (destroyTimer.GetElapsedSeconds() > max_alive_time) {
 		delete this;
 		return false;
@@ -66,7 +66,7 @@ bool Potion::Update(void) {
 const std::unordered_map<Potion::PotionType, std::tuple<std::string, const char*>> Potion::potionTypeToName = { { healthPotion, { std::string(health_potion_path), health_potion_path } }, { staminaPotion, { std::string(stamina_potion_path), stamina_potion_path } } };
 const char* Potion::stamina_potion_path = "stamina potion";
 const char* Potion::health_potion_path = "health potion";
-Potion::Potion(FVector2 position, PotionType type): currentHomeForce(start_in_speed), potionType(type), Behaviour(SubRBData(std::get<0>(potionTypeToName.at(type)), {std::get<1>(potionTypeToName.at(type))}, static_cast<FVector2>(potion_collider_size)* Physics::DefaultSquareVerticesVec, position, potion_size, std::initializer_list<FVector2>(), FVector2::Zero, -potion_size * .5f, Main::Tag::_default, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0f, 1.f, false, true, Main::empty_cc_init, true, .0f, Main::Layer::all)), destroyTimer(true, destroy_time), collected(false) {
+Potion::Potion(FVector2 position, PotionType type): currentHomeForce(start_in_speed), potionType(type), Behaviour(SubRBData(std::get<0>(potionTypeToName.at(type)), {std::get<1>(potionTypeToName.at(type))}, static_cast<FVector2>(potion_collider_size)* Physics::DefaultSquareVerticesVec, position, potion_size, SDL_Point(), FVector2::Zero, -potion_size * .5f, Main::Tag::_default, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0f, 1.f, false, true, Main::empty_cc_init, true, .0f, Main::Layer::all)), destroyTimer(true, destroy_time), collected(false) {
 	rb->SetCollisionCallback([this](Collision* col) {OnCollision(col); });
 	SetUpdateNode(Main::Updates += [this]() {Update();});
 }

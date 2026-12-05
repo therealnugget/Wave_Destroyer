@@ -11,16 +11,17 @@ private:
 	static constexpr int default_boss_chance = 30;
 	static constexpr int default_num_minions = 5;
 	static constexpr int default_num_crystal_drop = 1;
-	static constexpr int boss_num_crystal_add = 4;
 	static constexpr float boss_health_multiplier = 3.f;
 	static constexpr float boss_damage_multiplier = 2.f;
 	static constexpr float boss_speed_multiplier = 1.5f;
+	static constexpr int boss_num_crystal_multiplier = .4f;
 	static constexpr float default_max_health = 3.f;
 	static constexpr float default_damage = 1.f;
 	static constexpr float default_self_damage = .5f;
 	static constexpr float default_speed = 30000.f;
 	static constexpr float default_minion_spawn_time = 5.f;
 	static constexpr float default_minion_time_var = 3.f;
+	static constexpr float default_death_anim_speed = 1.f;
 	static const std::unordered_map<int, const char*> debuffPaths;
 	struct Debuff {
 	public:
@@ -108,6 +109,7 @@ protected:
 	float damage;
 	float plrDistSqr;
 	float selfDamage;
+	float deathAnimSpeed;
 	FVector2 toPlr;
 	int curAnim;
 	int numCrystalsDrop;
@@ -117,8 +119,8 @@ protected:
 	void EnactDamage(void);
 	void MoveEndFrame(FVector2 = FVector2::NegInfinity, bool setFlip = true);
 	virtual void CollisionCallback(Collision*);
-	Enemy(SubRBData, IntVec2 = debuffDefaultOffset, float max_health = default_max_health, float damage = default_damage, float selfDamage = default_self_damage, float speed = default_speed, int numColsOnFrame = default_num_cols_on_frame, bool isBoss = false, float _minionSpawnTime = default_minion_spawn_time, float _minionSpawnTimeVar = default_minion_time_var, int _numMinions = default_num_minions, int _numCrystals = default_num_crystal_drop, bool defaultDeathBehaviour = true, int _hurtAnim = 2, int _deathAnim = 1);
-	virtual bool Update(void);
+	Enemy(SubRBData, IntVec2 = debuffDefaultOffset, float max_health = default_max_health, float damage = default_damage, float selfDamage = default_self_damage, float speed = default_speed, int numColsOnFrame = default_num_cols_on_frame, bool isBoss = false, float _minionSpawnTime = default_minion_spawn_time, float _minionSpawnTimeVar = default_minion_time_var, int _numMinions = default_num_minions, int _numCrystals = default_num_crystal_drop, bool defaultDeathBehaviour = true, int _hurtAnim = 2, int _deathAnim = 1, float _deathAnimSpeed = default_death_anim_speed);
+	virtual bool Update(std::function<void(void)> onDeath = nullptr);
 	virtual void LateUpdate(void);
 	Node<std::function<void(void)>>* lateUpdateNode;
 	//don't unsubscribe directly; use this method instead.

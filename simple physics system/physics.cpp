@@ -37,7 +37,7 @@ const std::vector<FVector2> Physics::DefaultSquareVerticesVec = {
 	{ -.5f, -.5f },{ -.5f, .5f },{ .5f, .5f },{ .5f, -.5f },
 };
 //imageDimensions is to resize the collider based on how big the contents of the image is in comparison to the image itself
-Node<RigidBody*>* Physics::SubscribeEntity(const std::string& basePath, const std::vector<const char*>& animPaths, std::vector<FVector2> _narrowPhaseVertices, FVector2 startPos, IntVec2 size, std::initializer_list<FVector2> _centreOfRot, FVector2 _centreOfRotNPVert, IntVec2 _renderOffset, int tag, bool affectedByCam, std::function<void(Collision*)> collisionCallback, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> imageSizes, std::unordered_map<std::string, bool> isGlobalSize, FVector2 initVel, float angle, float mass, bool moveable, bool isTrigger, const std::initializer_list<const char*>& endPaths) {
+Node<RigidBody*>* Physics::SubscribeEntity(const std::string& basePath, const std::vector<const char*>& animPaths, std::vector<FVector2> _narrowPhaseVertices, FVector2 startPos, IntVec2 size, SDL_Point _centreOfRot, FVector2 _centreOfRotNPVert, IntVec2 _renderOffset, int tag, bool affectedByCam, std::function<void(Collision*)> collisionCallback, std::unordered_map<std::string, std::variant<FVector2, FVector2*>> imageSizes, std::unordered_map<std::string, bool> isGlobalSize, FVector2 initVel, float angle, float mass, bool moveable, bool isTrigger, const std::initializer_list<const char*>& endPaths) {
 	auto data = SubRBData(basePath, animPaths, _narrowPhaseVertices, startPos, size, _centreOfRot, _centreOfRotNPVert, _renderOffset, tag, affectedByCam, collisionCallback, imageSizes, isGlobalSize, initVel, angle, mass, moveable, isTrigger, endPaths);
 	return SubscribeEntity(&data);
 }
@@ -101,7 +101,7 @@ void Physics::DeleteRB(rbList* node) {
 	UnSubscribeEntity(node);
 }
 Node<RigidBody*>* Physics::StandaloneRB(IntVec2 size, FVector2 startPos, int tag, bool affectedByCam, CollisionCallback collisionCallback, int_fast64_t layer, bool isTrigger, float mass, bool moveable, FVector2 _centreOfRotNPVert, FVector2 initVel, float angle) {
-	auto data = SubRBData(Main::empty_string, std::vector<const char*>(), size * Physics::DefaultSquareVerticesVec, startPos, IntVec2::One, std::initializer_list<FVector2>(), _centreOfRotNPVert, IntVec2::Zero, tag, affectedByCam, collisionCallback, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), initVel, angle, mass, moveable, isTrigger, std::initializer_list<const char*>(), false, .0f, layer);
+	auto data = SubRBData(Main::empty_string, std::vector<const char*>(), size * Physics::DefaultSquareVerticesVec, startPos, IntVec2::One, SDL_Point(), _centreOfRotNPVert, IntVec2::Zero, tag, affectedByCam, collisionCallback, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), initVel, angle, mass, moveable, isTrigger, std::initializer_list<const char*>(), false, .0f, layer);
 	RigidBody* rb = new RigidBody(&data);
 	return SubscribeEntity(rb);
 }
@@ -475,6 +475,11 @@ void Physics::SetRealPos(SDL_Rect* rect, Entity* entity, FVector2 origPos, bool 
 	rect->x = static_cast<int>(origPos.x) + entity->renderOffset.x + entity->renderOffsetChangeX * useRenderOffset - Camera::GetCamPosX() * affectByCam + Main::defaultPlrPosI.x;
 	rect->y = static_cast<int>(origPos.y) + entity->renderOffset.y - Camera::GetCamPosY() * affectByCam + Main::defaultPlrPosI.y;
 }
+IntVec2 Physics::GetRealPos(Entity* entity, FVector2 origPos, bool useRenderOffset) {
+	SDL_Rect rect;
+	SetRealPos(&rect, entity, origPos, useRenderOffset);
+	return IntVec2(rect);
+}
 static int animFramesPassed;
 void Physics::ProcessTexs(void) {
 	if (!currentEntity) return;
@@ -517,7 +522,7 @@ void Physics::ProcessTexs(void) {
 	}
 	auto& currentColor = currentEntity->color;
 	SDL_SetTextureColorMod(currentEntity->texture, currentColor.r, currentColor.g, currentColor.b);
-	SDL_RenderCopyEx(Main::renderer, currentEntity->texture, nullptr, curRect, currentEntity->angle, currentEntity->centreOfRotation, currentEntity->flip);
+	SDL_RenderCopyEx(Main::renderer, currentEntity->texture, nullptr, curRect, currentEntity->angle, &currentEntity->centreOfRotation, currentEntity->flip);
 	if (!currentEntity || !currentEntity->bRecordAnim) return;
 	currentEntity->pastAnimation = currentEntity->currentAnimation;
 }

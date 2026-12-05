@@ -26,7 +26,7 @@ private:
 		numAnims = 2,
 	};
 	void OnCollision(Collision*);
-	bool Update(void) override;
+	bool Update(std::function<void(void)> onDeath = nullptr) override;
 public:
 	Chest(void);
 };
@@ -50,7 +50,7 @@ private:
 	constexpr static float stamina_add_amount = .5f;
 	float currentHomeForce;
 	void OnCollision(Collision*);
-	bool Update(void) override;
+	bool Update(std::function<void(void)> onDeath = nullptr) override;
 	//c_str(void) creates new const char *, which is why i'm doing it this way
 	static const char* health_potion_path;
 	static const char* stamina_potion_path;

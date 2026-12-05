@@ -17,7 +17,7 @@ Text* EnemySpawner::waveText;
 Timer* EnemySpawner::waveTextTimer = nullptr;
 Node<Enemy*> *EnemySpawner::enemies = nullptr;
 int EnemySpawner::waveIndex = 0;
-int EnemySpawner::maxEnemies = 10;
+int EnemySpawner::maxEnemies = 13;
 int EnemySpawner::progressionIndex = -1;
 Text::TextData EnemySpawner::textData;
 float EnemySpawner::minPlrDist = FLT_MAX;

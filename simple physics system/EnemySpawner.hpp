@@ -9,7 +9,7 @@ class EnemySpawner final {
 private:
 	static constexpr int spawnFrameInterval = 15;
 	static constexpr float wave_num_enemy_mult = 1.01f;
-	static constexpr float wave_num_enemy_add = 10.f;
+	static constexpr float wave_num_enemy_add = 5.f;
 	static constexpr float waveTextDisappearTime = 2.f;
 	static int maxEnemies;
 	static int waveIndex;

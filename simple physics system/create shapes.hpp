@@ -36,7 +36,7 @@ public:
 			break;
 		}
 	}
-	static inline Node<RigidBody*>** CreateShapes(const uint numShapes, FVector2 position = Main::halfDisplaySize, IntVec2 size = IntVec2::One, float _mass = 1.f, TypeOfShape typeOfShape = TypeOfShape::blueSqr, std::initializer_list<FVector2> _centreOfRot = std::initializer_list<FVector2>(), FVector2 _centreOfRotNarrowPVert = FVector2::Zero, FVector2 renderOffset = FVector2::Zero, bool isTrigger = false, bool moveable = true) {
+	static inline Node<RigidBody*>** CreateShapes(const uint numShapes, FVector2 position = Main::halfDisplaySize, IntVec2 size = IntVec2::One, float _mass = 1.f, TypeOfShape typeOfShape = TypeOfShape::blueSqr, SDL_Point _centreOfRot = SDL_Point(), FVector2 _centreOfRotNarrowPVert = FVector2::Zero, FVector2 renderOffset = FVector2::Zero, bool isTrigger = false, bool moveable = true) {
 		Node<RigidBody*>** _this = new Node<RigidBody*> *[numShapes];
 		for (int i = 0; i < numShapes; i++) {
 			auto data = SubRBData();

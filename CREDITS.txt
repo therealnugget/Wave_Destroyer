@@ -15,7 +15,7 @@ for
 Health Bars and Hearts
 
 Credits go to:
-https://untiedgames.itch.io		->	(https://untiedgames.com/files/license.txt)
+https://untiedgames.itch.io		->	(https://untiedgames.com/files/license.txt, "Commercial use and non-commercial use are both OK!")
 for
 explosion effects
 
@@ -35,13 +35,19 @@ for
 shop UI
 
 Credits go to:
-https://ruskom.itch.io			->	(https://creativecommons.org/licenses/by/4.0/deed.en, You can use the Licensed Asset to create Public domain and free to use, personal or commercial.)
+https://ruskom.itch.io			->	(https://creativecommons.org/licenses/by/4.0/deed.en, "You can use the Licensed Asset to create Public domain and free to use, personal or commercial.")
 for
 moon tower
 
 Credits go to:
-https://zerie.itch.io			->	(You may use these assets in both personal and commercial video game projects.)
+https://zerie.itch.io			->	("You may use these assets in both personal and commercial video game projects.")
 for
 blood monster and blood demon
+
+Credits go to:
+https://bdragon1727.itch.io		->	("Free to use on non-commercial games, please leave comments and reviews that help motivate me. If you will be using on a commercial game, please contribute (any value)." -- contributed 5/12/2026)
+for
+insignia spell effects
+
 
 changes were made to some assets, and all work was built upon.

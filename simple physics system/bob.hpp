@@ -7,7 +7,7 @@ class SwordGuy final: public Enemy {
 private:
 	void CheckResetAttackDecision(void);
 	void TakeDamage(float damageAmount) override;
-	bool Update(void) override;
+	bool Update(std::function<void(void)> onDeath = nullptr) override;
 	enum SGAnimation {
 		idle,
 		death,

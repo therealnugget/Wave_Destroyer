@@ -7,7 +7,7 @@
 static constexpr FVector2 spiderSize = FVector2(16.f * 2.f, 16.f * 2.f);
 float Spider::initSpeed;
 int Spider::bossChance = Enemy::GetDefaultBossChance();
-Spider::Spider(void) : Enemy(SubRBData("spider", Animations::MakeAnimStrs(numBatAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 12.f, 12.f / 16.f)* Physics::GetDefaultSquareVertVec(), Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), spiderSize, std::initializer_list<FVector2>(), FVector2::Zero, IntVec2(-spiderSize.x * .5f, -spiderSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 2.f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance), Enemy::GetDefaultMinionTime(), Enemy::GetDefaultMinionTimeVar(), Enemy::GetDefaultNumMinions() + 2), avoidanceTimer(Timer(true)) {
+Spider::Spider(void) : Enemy(SubRBData("spider", Animations::MakeAnimStrs(numBatAnims, idle, "idle", death, "death", hurt, "hurt", run, "run"), FVector2(16.f / 12.f, 12.f / 16.f)* Physics::GetDefaultSquareVertVec(), Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), spiderSize, SDL_Point(), FVector2::Zero, IntVec2(-spiderSize.x * .5f, -spiderSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, { "right" }, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 2.f, Enemy::GetDefaultDamage(), Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed(), Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance), Enemy::GetDefaultMinionTime(), Enemy::GetDefaultMinionTimeVar(), Enemy::GetDefaultNumMinions() + 2), avoidanceTimer(Timer(true)) {
     initSpeed = speed;
     entity->SetAnimation(run);
     for (auto& anim : { hurt, death }) {
@@ -20,7 +20,7 @@ void Spider::TakeDamage(float damageAmount) {
     Enemy::TakeDamage(damageAmount);
     entity->SetAnimation(hurt);
 }
-bool Spider::Update(void) {
+bool Spider::Update(std::function<void(void)> onDeath) {
     if (!Enemy::Update()) return false;
     if (curAnim == hurt && !animFinished) return true;
     bool avoiding = plrDistSqr > avoid_dist_sqr;

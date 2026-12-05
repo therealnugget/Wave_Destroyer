@@ -1,225 +1,438 @@
 ﻿  EnemySpawner.cpp
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(369,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(380,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(378,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(389,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(384,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(395,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(412,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(423,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(420,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(431,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(599,51): warning C4114: same type qualifier used more than once
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(610,51): warning C4114: same type qualifier used more than once
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(603,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(614,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(270,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(270,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(350,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(351,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(354,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(355,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(359,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(360,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(675,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(683,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
   (compiling source file 'EnemySpawner.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\usefulTypedefs.hpp(8,8):
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\usefulTypedefs.hpp(8,8):
       see declaration of 'RigidBody'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(530,3): warning C5033: 'register' is no longer a supported storage class
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(533,3): warning C5033: 'register' is no longer a supported storage class
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(537,5): warning C5033: 'register' is no longer a supported storage class
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(540,5): warning C5033: 'register' is no longer a supported storage class
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(677,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(685,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(704,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(704,15):
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15):
       the template instantiation context (the oldest one first) is
-          C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(699,8):
+          C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(707,8):
           while compiling class template 'QuadNode'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(792,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(800,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(859,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(861,21): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(862,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(864,21): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(880,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(882,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(1168,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(1171,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\Item.hpp(24,16): warning C4091: 'typedef ': ignored on left of 'Text::UpdateNodeUnion' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\Item.hpp(24,16): warning C4091: 'typedef ': ignored on left of 'Text::UpdateNodeUnion' when no variable is declared
   (compiling source file 'EnemySpawner.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\enemy.hpp(147,15): warning C4099: 'SubRBData': type name first seen using 'struct' now seen using 'class'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(17,53): warning C4244: 'initializing': conversion from 'float' to 'const int', possible loss of data
   (compiling source file 'EnemySpawner.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(453,8):
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(149,15): warning C4099: 'SubRBData': type name first seen using 'struct' now seen using 'class'
+  (compiling source file 'EnemySpawner.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(457,8):
       see declaration of 'SubRBData'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\EnemySpawner.cpp(85,49): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\EnemySpawner.cpp(85,49): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+  arrow.cpp
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(380,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(389,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(395,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(423,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(431,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(610,51): warning C4114: same type qualifier used more than once
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(614,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(351,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(355,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(360,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(683,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
+  (compiling source file 'arrow.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\usefulTypedefs.hpp(8,8):
+      see declaration of 'RigidBody'
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(533,3): warning C5033: 'register' is no longer a supported storage class
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(540,5): warning C5033: 'register' is no longer a supported storage class
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(685,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
+  (compiling source file 'arrow.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15):
+      the template instantiation context (the oldest one first) is
+          C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(707,8):
+          while compiling class template 'QuadNode'
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(800,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(861,21): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(864,21): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(882,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(1171,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'arrow.cpp')
+  
+  blood demon.cpp
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(380,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(389,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(395,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(423,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(431,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(610,51): warning C4114: same type qualifier used more than once
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(614,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(351,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(355,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(360,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(683,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
+  (compiling source file 'blood%20demon.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\usefulTypedefs.hpp(8,8):
+      see declaration of 'RigidBody'
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(533,3): warning C5033: 'register' is no longer a supported storage class
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(540,5): warning C5033: 'register' is no longer a supported storage class
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(685,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15):
+      the template instantiation context (the oldest one first) is
+          C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(707,8):
+          while compiling class template 'QuadNode'
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(800,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(861,21): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(864,21): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(882,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(1171,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(17,53): warning C4244: 'initializing': conversion from 'float' to 'const int', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(149,15): warning C4099: 'SubRBData': type name first seen using 'struct' now seen using 'class'
+  (compiling source file 'blood%20demon.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(457,8):
+      see declaration of 'SubRBData'
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'blood%20demon.cpp')
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\Item.hpp(24,16): warning C4091: 'typedef ': ignored on left of 'Text::UpdateNodeUnion' when no variable is declared
+  (compiling source file 'blood%20demon.cpp')
+  
   tower.cpp
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(369,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(380,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(378,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(389,15): warning C4091: 'typedef ': ignored on left of 'Main::RenderType' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(384,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(395,14): warning C4091: 'static ': ignored on left of 'Main::Layer' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(412,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(423,14): warning C4091: 'static ': ignored on left of 'Main::direction' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(420,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(431,14): warning C4091: 'static ': ignored on left of 'Main::Tag' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(599,51): warning C4114: same type qualifier used more than once
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(610,51): warning C4114: same type qualifier used more than once
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(603,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(614,14): warning C4091: 'static ': ignored on left of 'Main::inpDirection' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,93): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,73): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(552,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(563,53): warning C4244: 'argument': conversion from 'const float' to 'Uint8', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(270,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,15): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(270,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(271,23): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(350,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(351,23): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(354,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(355,18): warning C4244: 'return': conversion from 'int' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(359,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(360,12): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(675,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(683,15): warning C4099: 'RigidBody': type name first seen using 'struct' now seen using 'class'
   (compiling source file 'tower.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\usefulTypedefs.hpp(8,8):
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\usefulTypedefs.hpp(8,8):
       see declaration of 'RigidBody'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(530,3): warning C5033: 'register' is no longer a supported storage class
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(533,3): warning C5033: 'register' is no longer a supported storage class
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(537,5): warning C5033: 'register' is no longer a supported storage class
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(540,5): warning C5033: 'register' is no longer a supported storage class
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(677,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(685,16): warning C4091: 'typedef ': ignored on left of 'AABB' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(704,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15): warning C4091: 'typedef ': ignored on left of 'QuadNode<T>::TypeOfNode' when no variable is declared
   (compiling source file 'tower.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(704,15):
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(712,15):
       the template instantiation context (the oldest one first) is
-          C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(699,8):
+          C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(707,8):
           while compiling class template 'QuadNode'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(792,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(800,146): warning C4267: 'initializing': conversion from 'size_t' to 'const uint', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(859,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(861,21): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(862,21): warning C4018: '<': signed/unsigned mismatch
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(864,21): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(880,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(882,19): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(1168,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(1171,102): warning C4305: 'initializing': truncation from 'double' to 'const float'
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\enemy.hpp(147,15): warning C4099: 'SubRBData': type name first seen using 'struct' now seen using 'class'
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(17,53): warning C4244: 'initializing': conversion from 'float' to 'const int', possible loss of data
   (compiling source file 'tower.cpp')
-      C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\physics.hpp(453,8):
+  
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\enemy.hpp(149,15): warning C4099: 'SubRBData': type name first seen using 'struct' now seen using 'class'
+  (compiling source file 'tower.cpp')
+      C:\Users\drago\source\repos\top-down-wave-game\simple physics system\physics.hpp(457,8):
       see declaration of 'SubRBData'
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(131,14): warning C4091: 'static ': ignored on left of 'Player::PlrAnim' when no variable is declared
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,43): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(103,72): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,24): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\player.hpp(107,42): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
   (compiling source file 'tower.cpp')
   
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\Item.hpp(24,16): warning C4091: 'typedef ': ignored on left of 'Text::UpdateNodeUnion' when no variable is declared
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\Item.hpp(24,16): warning C4091: 'typedef ': ignored on left of 'Text::UpdateNodeUnion' when no variable is declared
   (compiling source file 'tower.cpp')
   
   Generating Code...
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\tower.cpp(34,1): warning C4715: 'Tower::Update': not all control paths return a value
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\crystal.hpp(55,1): warning C4715: 'Crystal::GetCrystalPath': not all control paths return a value
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\crystal.hpp(68,1): warning C4715: 'Crystal::GetProgressAmount': not all control paths return a value
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(132,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(132,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\Crystal.hpp(55,1): warning C4715: 'Crystal::GetCrystalPath': not all control paths return a value
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\Crystal.hpp(68,1): warning C4715: 'Crystal::GetProgressAmount': not all control paths return a value
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(132,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(145,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(149,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(145,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-C:\Users\drago\source\repos\Wave_Destroyer\simple physics system\main.hpp(149,1): warning C4172: returning address of local variable or temporary : preConstructedNode
-  simple physics system.vcxproj -> C:\Users\drago\source\repos\Wave_Destroyer\x64\Debug\simple physics system.exe
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\tower.cpp(31,1): warning C4715: 'Tower::Update': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\crystal.hpp(55,1): warning C4715: 'Crystal::GetCrystalPath': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\crystal.hpp(68,1): warning C4715: 'Crystal::GetProgressAmount': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(143,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\blood demon.cpp(52,1): warning C4715: 'Demon::Update': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(143,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(143,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(143,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\Crystal.hpp(55,1): warning C4715: 'Crystal::GetCrystalPath': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\Crystal.hpp(68,1): warning C4715: 'Crystal::GetProgressAmount': not all control paths return a value
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(156,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(160,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(156,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+C:\Users\drago\source\repos\top-down-wave-game\simple physics system\main.hpp(160,1): warning C4172: returning address of local variable or temporary : preConstructedNode
+  simple physics system.vcxproj -> C:\Users\drago\source\repos\top-down-wave-game\x64\Debug\simple physics system.exe
