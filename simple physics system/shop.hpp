@@ -5,14 +5,17 @@
 //instance, singleton
 class Shop final {
 private:
+	static constexpr FVector2 shop_ui_start_divisor = FVector2(1920.f, 1080.f);
+	static constexpr MouseBounds cross_exit_bounds = MouseBounds{
+		.min = {126, 2},
+		.max = {255, 120},
+	};
 	static constexpr float shopScale = 3.f;
 	static constexpr float player_prompt_dst_sqr = 69000.f;
 	static constexpr float confirm_button_jiggle = 17.f;
 	static constexpr float confirm_button_sin_scale = 23.f;
 	static constexpr float confirm_button_size_dilation_add = .3f;
 	static constexpr float purchase_attempt_max_time = .4f;
-	static constexpr int shopTabDifference = 129;
-	static constexpr int buttonDifference = 270;
 	static constexpr int enter_shop_key = SDL_SCANCODE_E;
 	static constexpr int num_tabs = 4;
 	static constexpr int num_button_slots = 2;
@@ -36,6 +39,7 @@ private:
 	Node<Entity*>* backgroundNode;
 	Node<Entity*>* foregroundNode;
 	Node<Entity*>* backDropUINode;
+	Node<Entity*>* crossUINode;
 	Node<Entity*>* tabUINode;
 	Node<Entity*>* selectedButtonUINode;
 	Node<Entity*>* itemUINode;
@@ -48,6 +52,7 @@ private:
 	Entity* itemUIEnt;
 	Timer purchaseAttemptTime;
 	IntVec2 selectedItemCellPos;
+	FVector2 shop_ui_scale = FVector2(1920.f, 1080.f);
 	void Update(void);
 	inline bool GetShopKey(void) {
 		return Main::KeyPressed(enter_shop_key);
@@ -59,6 +64,7 @@ private:
 		Text::TextData data;
 		Text* text = nullptr;
 	};
+	void DestroyText(TextUI&);
 	ShopItem* GetSelectedShopItem(void);
 	void InitShopData(TextUI *textUI, IntVec2 size, IntVec2 offset, std::string message);
 	void CreateShopText(TextUI &textUI);
@@ -67,6 +73,7 @@ private:
 	void SetHorizontalDifference(Entity* entity, IntVec2 offset, IntVec2 size, IntVec2 cellPosition, IntVec2 difference);
 	void SetButtonDifference(void);
 	void RenderItemPage(void);
+	void DestroyCross(void);
 	const inline IntVec2 GetTabTextSize(FVector2 scale) const {
 		return static_cast<FVector2>(IntVec2(shopTabSize)) * shopTabTextScale * scale;
 	}
@@ -74,47 +81,36 @@ private:
 	TextUI shopTitle = TextUI{
 		.data = Text::TextData(
 			IntVec2(270, 145),
-			IntVec2(930 + ShopOffset.x, 155 + ShopOffset.y),
+			IntVec2(930, 155),
 			"Shop"
-			)
+			),
 	};
 	TextUI itemNameText = TextUI{
 		.data = Text::TextData(
-			IntVec2(270, 145),
-			IntVec2(-28 + ShopOffset.x, -388 + ShopOffset.y),
+			IntVec2(200, 45),
+			IntVec2(1650, 270),
 			"broken"
-			)
+			),
 	};
 	TextUI itemDescText = TextUI{
 		.data = Text::TextData(
-			IntVec2(270, 145),
-			IntVec2(-28 + ShopOffset.x, -388 + ShopOffset.y),
+			IntVec2(385, 150),
+			IntVec2(1672, 541),
 			"broken"
-			)
+			),
+
 	};
 	TextUI tabText;
 	TextUI confirmButtonText = TextUI{
 		.data = Text::TextData(
 			IntVec2(110, 45),
-			IntVec2(1062 + ShopOffset.x, 896 + ShopOffset.y),
+			IntVec2(1062, 896),
 			"Confirm"
-			)
+			),
+
 	};
-	TextUI cancelButtonText = TextUI{
-		.data = Text::TextData(
-			IntVec2(110, 45),
-			IntVec2(1062 + ShopOffset.x, 896 + ShopOffset.y) - IntVec2::GetRight() * buttonDifference,
-			"Cancel"
-		)
-	};
-	static constexpr FVector2 ShopOffset = FVector2(-351.f, .0f);
+	TextUI cancelButtonText;
 	static constexpr IntVec2 promptSize = IntVec2(315, 40);
-	static constexpr IntVec2 promptOffset = IntVec2(-10, -35);
-	static constexpr IntVec2 shopTabOffset = IntVec2(-191.f + ShopOffset.x, -271.99f + ShopOffset.y);
-	static constexpr IntVec2 selectedButtonOffset = IntVec2(-133.f + ShopOffset.x, 306.f + ShopOffset.y);
-	static constexpr IntVec2 selectedItemOffset = IntVec2(-249.f + ShopOffset.x, -136.f + ShopOffset.y);
-	static constexpr IntVec2 buttonOffset = IntVec2(-133.f + ShopOffset.x, 290.f + ShopOffset.y);
-	static constexpr IntVec2 shopTabTextOffset = IntVec2(20.f, 37.f);
 	static constexpr IntVec2 shopSize = IntVec2(207 * shopScale, 183 * shopScale);
 	static constexpr float backDropScale = 3.9f;
 	static constexpr IntVec2 shopTabSize = IntVec2(32 * backDropScale, 23 * backDropScale);
@@ -122,12 +118,23 @@ private:
 	static constexpr IntVec2 selectedItemSize = IntVec2(34.f * backDropScale, 34.f * backDropScale);
 	static constexpr IntVec2 buttonDenyDifference = IntVec2(-.5f * buttonSize.x, -.5f * buttonSize.y);
 	static constexpr FVector2 shopTabTextScale = FVector2(.7f, .55f);
-	static constexpr SDL_Color shopFontColor = SDL_Color(176, 154, 134, 255);
+	static constexpr SDL_Color shopFontColor = SDL_Color(156, 136, 118, 255);
 	static constexpr IntVec2 backDropSize = IntVec2(404 * backDropScale, 256 * backDropScale);
+	static constexpr IntVec2 crossSize = IntVec2(10 * backDropScale, 10 * backDropScale);
 	static constexpr FVector2 backDropOffset = FVector2(.0f, -70.0f);
+	static constexpr FVector2 crossOffset = FVector2(-704.f, -485.0f);
 	static constexpr FVector2 shopFrontOffset = FVector2(.0f, 165.f);
-	static constexpr FVector2 firstItemOffset = FVector2(-245.f + ShopOffset.x, -120.f + ShopOffset.y);
-	static constexpr FVector2 itemDifference = FVector2(125.f, 125.f);
+	static FVector2 ShopOffset;
+	static IntVec2 promptOffset;
+	static IntVec2 shopTabOffset;
+	static IntVec2 selectedButtonOffset;
+	static IntVec2 selectedItemOffset;
+	static IntVec2 buttonOffset;
+	static IntVec2 shopTabTextOffset;
+	static FVector2 firstItemOffset;
+	static FVector2 itemDifference;
+	static int shopTabDifference;
+	static int buttonDifference;
 	Text::TextData promptData;
 	~Shop(void);
 public:

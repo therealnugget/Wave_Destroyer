@@ -17,12 +17,12 @@ Text* EnemySpawner::waveText;
 Timer* EnemySpawner::waveTextTimer = nullptr;
 Node<Enemy*> *EnemySpawner::enemies = nullptr;
 int EnemySpawner::waveIndex = 0;
-int EnemySpawner::maxEnemies = 13;
+int EnemySpawner::maxEnemies = 33;
 int EnemySpawner::progressionIndex = -1;
 Text::TextData EnemySpawner::textData;
 float EnemySpawner::minPlrDist = FLT_MAX;
 Enemy* EnemySpawner::closestEnemy;
-const std::vector<int> EnemySpawner::enemyTypeProgression = { tower, bob, bat, bob | bat, ghost, spinning_blade, spider };
+const std::vector<int> EnemySpawner::enemyTypeProgression = { bob, bob, bat, bob | bat, ghost, spinning_blade, spider };
 void EnemySpawner::DestroyWaveText(void) {
 	delete waveTextTimer;
 	waveTextTimer = nullptr;

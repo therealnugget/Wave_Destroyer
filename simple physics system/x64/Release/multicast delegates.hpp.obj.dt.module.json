@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Release\\multicast delegates.obj",
+            "outputs": [
+                "x64\\Release\\multicast delegates.hpp.obj.dt.module.json",
+                "x64\\Release\\multicast delegates.hpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

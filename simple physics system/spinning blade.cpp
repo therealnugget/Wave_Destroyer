@@ -10,7 +10,7 @@ float SpinningBlade::toPlrScale = .65f;
 int SpinningBlade::bossChance = Enemy::GetDefaultBossChance();
 int SpinningBlade::numExplosions = 0;
 const float SpinningBlade::explosion_damage = Enemy::GetDefaultDamage() + add_explosion_damage;
-SpinningBlade::SpinningBlade(void) : explosionNode(nullptr), Enemy(SubRBData("spinning blade", Animations::MakeAnimStrs(numSpinAnims, idle, "idle", death, "death", hurt, "hit", attack, "attack"), FVector2(16.f / 12.f, 12.f / 16.f) * spinScale * Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), spinSize, SDL_Point(), FVector2::Zero, IntVec2(-spinSize.x * .5f, -spinSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, {"right"}, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 1.5f, Enemy::GetDefaultDamage() - .4f, Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed() * spin_speed_mult, Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance), 5.f, 3.f, 5, 1, false) {
+SpinningBlade::SpinningBlade(void) : explosionNode(nullptr), Enemy(SubRBData("spinning blade", Animations::MakeAnimStrs(numSpinAnims, idle, "idle", death, "death", hurt, "hit", attack, "attack"), FVector2(16.f / 12.f, 12.f / 16.f) * spinScale * Physics::GetDefaultSquareVertVec(), /*Main::halfDisplaySize + FVector2::GetRight() * 350.f*/Main::GetRandFVec(static_cast<FVector2>(Camera::GetCamExtentWorld(1.f)) - Main::halfDisplaySize * default_spawn_border, static_cast<FVector2>(Camera::GetCamExtentWorld(-1.f)) + Main::halfDisplaySize * default_spawn_border), spinSize, SDL_Point(), FVector2::Zero, IntVec2(-spinSize.x * .5f, -spinSize.y * .5f), Main::Tag::enemy, true, [this](Collision* collision) { CollisionCallback(collision); }, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, .0, 1.f, true, false, {"right"}, true, .0f, Main::Layer::enemyLayer), IntVec2(7, -40), Enemy::GetDefaultMaxHealth() + 1.5f, Enemy::GetDefaultDamage() - .6f, Enemy::GetDefaultSelfDamage(), Enemy::GetDefaultSpeed() * spin_speed_mult, Enemy::GetDefaultNumColsOnFrame(), Enemy::GetIsBoss(bossChance), 5.f, 3.f, 5, 1, false) {
     for (auto& anim : { hurt, death, idle }) {
         entity->SetNotLoop(anim);
     }
@@ -78,7 +78,7 @@ bool SpinningBlade::Update(std::function<void(void)> onDeath) {
     SetAnim(idle);
 ret:
     MoveEndFrame((toPlr * toPlrScale + toPlr.Perpendicular() * (1.f - toPlrScale)).Normalized(), false);
-    toPlrScale += toPlrScaleDecreaseSpd * Main::DeltaTime();
+    toPlrScale = std::min(toPlrScale + toPlrScaleDecreaseSpd * Main::DeltaTime(), 1.f);
     touchingEnemy = false;
     if (!entity) return true;
     entity->SetFlip(toPlr.x < .0f);

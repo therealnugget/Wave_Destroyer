@@ -9,6 +9,8 @@
 #include <typeinfo>
 #include "InsigniaEquipped.hpp"
 #include "player.hpp"
+#include <format>
+#include <tuple>
 class Text {
 private:
 	static TTF_Font* font;
@@ -55,6 +57,9 @@ public:
 		TextData(){}
 		TextData(IntVec2 _size, IntVec2 startPos, std::string textDisplay, bool isPauseText = false, bool subLateUpdate = true, const SDL_Color _color = SDL_Color()) : size(_size), position(startPos), bIsPauseText(isPauseText), bSubLateUpdate(subLateUpdate), color(_color), text(textDisplay) {
 
+		}
+		inline IntVec2 GetSize(void) {
+			return size;
 		}
 		inline void SetText(std::string newText) {
 			text = newText;
@@ -173,7 +178,7 @@ protected:
 	void LateUpdate(void) override;
 public:
 	static void StaticInit(void);
-	static void MakeRandItem(int);
+	static void MakeRandItems(void);
 	Item(int index, const char *path, const char* message, IntVec2 ItemImgSize) {
 		SetLateUpdateNode(Main::PauseUpdates += [this]() {LateUpdate(); });
 		itemIndex = index;
@@ -229,13 +234,53 @@ private:
 	friend class Shop;
 };
 class BloodSword final : public ShopItem {
-	private:
+private:
 	void OnPurchase(void) override;
 	float damageIncrease;
 public:
 	BloodSword(int price = 10, float _damageIncrease = .3f) : damageIncrease(_damageIncrease), ShopItem(price, "blood sword", "blood sword", "upgrades base \ndamage by ", IntVec2(60, 60)) {
-		std::string percentDamage = std::to_string(roundf(damageIncrease * 100.f));
+		std::string percentDamage = std::format("{:.1f}", damageIncrease * 100.f);
 		AppendMessage((percentDamage + "%.").c_str());
+	}
+};
+class SpiderItem final : public ShopItem {
+public:
+	typedef Node<std::tuple<RigidBody*, RigidBody*>> tetherList;
+private:
+	static bool bEffectActive;
+	static float speedIncrease;
+	static float tetherChance;
+	static float newSpeedIncrease;
+	static float newTetherChance;
+	static RigidBody* lastEnemyAttacked;
+	static tetherList* tetheredEnemies;
+	void OnPurchase(void) override;
+	void Update(void);
+	Node<std::function<void(void)>>* updateNode;
+public:
+	static void OnAttack(Collision*);
+	static void CheckEnemyDeath(RigidBody*);
+	static inline bool GetEffectActive(void) {
+		return bEffectActive;
+	}
+public:
+	SpiderItem(int price = 10, float _speedIncrease = 450.f, float _tetherChance = 1.f) : ShopItem(price, "power of the spider", "spider powerup", "upgrades speed by ", IntVec2(60, 60)) {
+		newSpeedIncrease = _speedIncrease;
+		newTetherChance = _tetherChance;
+		std::string speedUpgrade = std::format("{:.1f} and has a\n{:.1f}% chance to tether\nenemies together", newSpeedIncrease * Main::speed_display_multiplier, newTetherChance * 100.f);
+		AppendMessage(speedUpgrade.c_str());
+		updateNode = (Main::Updates += [this]() { Update(); });
+	}
+};
+class GiftFromGods final : public ShopItem {
+private:
+	void OnPurchase(void) override;
+	float knockbackIncrease;
+	float attackSpeedIncrease;
+public:
+	GiftFromGods(int price = 10, float _knockBackIncrease = 400.f, float _attackSpeedIncrease = .1f) : knockbackIncrease(_knockBackIncrease), attackSpeedIncrease(_attackSpeedIncrease), ShopItem(price, "a gift from the gods", "gift from gods", "improves knockback by ", IntVec2(75, 75)) {
+		std::string appendStr = std::format("{:.1f}\nand attack speed\nby {:.1f}.", knockbackIncrease * Main::knockback_display_multiplier, attackSpeedIncrease);
+		AppendMessage(appendStr.c_str());
 	}
 };
 class MaxHealthAdd final : public Item {

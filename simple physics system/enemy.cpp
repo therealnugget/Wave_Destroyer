@@ -1,7 +1,6 @@
 #include "enemy.hpp"
 #include "player.hpp"
 #include "EnemySpawner.hpp"
-//temp
 #include <vector>
 static constexpr float default_immune_time = .6f;
 int Enemy::numEnemies = 0;
@@ -148,7 +147,10 @@ bool Enemy::Update(std::function<void(void)> onDeath) {
         rb->SetVelocity(FVector2::Zero);
         entity->SetAnimation(deathAnimation);
         entity->SetAnimSpd(deathAnimSpeed);
-        if (onDeath && enabled) onDeath();
+        if (enabled) {
+            SpiderItem::CheckEnemyDeath(rb);
+            if (onDeath) onDeath();
+        }
         enabled = false;
         if (entity->AnimFinished()) {
             EnemySpawner::DestroyEnemy(enemySpawnNode);

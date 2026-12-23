@@ -1,6 +1,7 @@
 #include "Item.hpp"
 #include "player.hpp"
 #include "types.hpp"
+#include "enemy.hpp"
 TTF_Font* Text::font = nullptr;
 bool Text::initializedText = false;
 MouseBounds Item::itemBounds[Item::numItems] = { {{756.f / 1920.f, 274.f / 1080.f}, {1165.f / 1920.f, 458.f / 1080.f}}, {{756.f / 1920.f, 458.f / 1080.f}, {1165.f / 1920.f, 643.f / 1080.f}}, {{756.f / 1920.f, 643.f / 1080.f}, {1165.f / 1920.f, 807.f / 1080.f}} };
@@ -60,15 +61,75 @@ void ShopItem::OnPurchase(void) {
 void BloodSword::OnPurchase(void) {
 	Player::UpgradeBaseSword(Main::color_red, 1.f + damageIncrease);
 }
+bool SpiderItem::bEffectActive = false;
+float SpiderItem::speedIncrease = .0f;
+float SpiderItem::tetherChance = .0f;
+float SpiderItem::newSpeedIncrease = .0f;
+float SpiderItem::newTetherChance = .0f;
+SpiderItem::tetherList* SpiderItem::tetheredEnemies = nullptr;
+RigidBody *SpiderItem::lastEnemyAttacked = nullptr;
+void SpiderItem::OnPurchase(void) {
+	bEffectActive = true;
+	speedIncrease = newSpeedIncrease;
+	tetherChance = newTetherChance;
+}
+void SpiderItem::CheckEnemyDeath(RigidBody* enemy) {
+	tetherList* curTethered = tetheredEnemies;
+	tetherList* nextTethered;
+	while (curTethered) {
+		nextTethered = curTethered->GetNext();
+		auto curVal = curTethered->value;
+		if (std::get<0>(curVal) == enemy || std::get<1>(curVal) == enemy) {
+			tetherList::Remove(&tetheredEnemies, curTethered);
+		}
+		curTethered = nextTethered;
+	}
+	if (enemy != lastEnemyAttacked) return;
+	lastEnemyAttacked = nullptr;
+}
+void SpiderItem::OnAttack(Collision *collision) {
+	auto other = collision->GetCollider();
+	if (Main::GetRandFloat(.0f, 1.f) < tetherChance && lastEnemyAttacked) {
+		tetherList* curTethered = tetheredEnemies;
+		while (curTethered) {
+			auto first = std::get<0>(curTethered->value);
+			auto second = std::get<1>(curTethered->value);
+			if (other == first || other == second || lastEnemyAttacked == first || lastEnemyAttacked == second) {
+				goto noTether;
+			}
+			tetherList::Advance(&curTethered);
+		}
+		auto enemiesTuple = std::make_tuple(other, lastEnemyAttacked);
+		tetherList::AddAtHead(enemiesTuple, &tetheredEnemies);
+		lastEnemyAttacked = nullptr;
+	}
+noTether:
+	if (lastEnemyAttacked) return;
+	lastEnemyAttacked = other;
+}
+void SpiderItem::Update(void) {
+	auto curTethered = tetheredEnemies;
+	while (curTethered) {
+		auto firstPos = Physics::GetRealPos(std::get<0>(curTethered->value), false);
+		auto secondPos = Physics::GetRealPos(std::get<1>(curTethered->value), false);
+		SDL_SetRenderDrawColor(Main::renderer, 255, 255, 255, 255);
+		SDL_RenderDrawLine(Main::renderer, firstPos.x, firstPos.y, secondPos.x, secondPos.y);
+		tetherList::Advance(&curTethered);
+	}
+}
+void GiftFromGods::OnPurchase(void) {
+	Player::IncreaseKnockback(knockbackIncrease);
+	Player::IncreaseAttackSpeed(attackSpeedIncrease);
+}
 void Coin::OnSelect(void) {
 	Player::AddCoins(numCoins);
 }
 void MaxHealthAdd::OnSelect(void) {
-	Player::IncreaseHealth(healthIncrease);
+	Player::IncreaseHealthByFactor(healthIncrease);
 	Player::ReplenishHealth();
 }
 void PickupRange::OnSelect(void) {
-	Player::IncreasePickupRange(pickupIncrease);
+	Player::IncreasePickupRangeByFactor(pickupIncrease);
 }
 void HealthRegenIncrease::OnSelect(void) {
 	Player::IncreaseRegenRate(healthRegenIncrease);
@@ -91,38 +152,41 @@ void Item::StaticInit(void) {
 	for (int i = 0; i < numItemTypes; i++) availableItemTypes[i] = i;
 }
 //functions like these, and other parts of the code, are incredibly repetitive. i could use parameterized definitions to cut down the maintainability and character count of the code, but the problem with parameterized definitions is that they destroy the readability of the code. it is never easy to understand what is happening inside the definition. for this reason, i stopped using them a while ago.
-void Item::MakeRandItem(int index) {
+void Item::MakeRandItems(void) {
 	auto randInd = Main::GetRandInt(0, availableItemTypes.size());
-	auto randType = availableItemTypes[randInd];
-	switch (randType) {
-	case maxHealthAdd:
-		new MaxHealthAdd(index);
-		break;
-	case enemyTurner:
-		new EnemyTurner(index);
-		break;
-	case poison:
-		new Poison(index);
-		break;
-	case pickupRange:
-		new PickupRange(index);
-		break;
-	case healthRegen:
-		new HealthRegenIncrease(index);
-		break;
-	case coin:
-		new Coin(index);
-		break;
-	case whirlPool:
-		new Insignia(index);
-		break;
-	case wrath:
-		new Insignia(index, "wrath", "wrath", "wrath/wrath_preview", "Wrath insignia that burns you\nbut burns enemies more", 3.f, 1.f, .4f, Main::Tag::wrath);
-		break;
-	default:
-		ThrowError("case not supported");
-		break;
+	for (int index = 0; index < Item::numItems; index++) {
+		auto randType = availableItemTypes[randInd];
+		switch (randType) {
+		case maxHealthAdd:
+			new MaxHealthAdd(index);
+			break;
+		case enemyTurner:
+			new EnemyTurner(index);
+			break;
+		case poison:
+			new Poison(index);
+			break;
+		case pickupRange:
+			new PickupRange(index);
+			break;
+		case healthRegen:
+			new HealthRegenIncrease(index);
+			break;
+		case coin:
+			new Coin(index);
+			break;
+		case whirlPool:
+			new Insignia(index);
+			break;
+		case wrath:
+			new Insignia(index, "wrath", "wrath", "wrath/wrath_preview", "Wrath insignia that burns you\nbut burns enemies more", 3.f, 1.f, .4f, Main::Tag::wrath);
+			break;
+		default:
+			ThrowError("case not supported");
+			break;
+		}
+		itemTypes[index] = randType;
+		itemIndices[index] = randInd;
+		randInd++;
 	}
-	itemTypes[index] = randType;
-	itemIndices[index] = randInd;
 }

@@ -97,6 +97,8 @@ bool Main::fullScreen;
 FVector2 Main::fInputVec;
 FVector2 Main::fInputVec2;
 IntVec2 Main::iInputVec;
+IntVec2 Main::pastIInputVec;
+IntVec2 Main::iInputVecOnFrame;
 bool Main::dirKeyPress[num_inp_dirs];
 bool Main::getDirKey[num_inp_dirs];
 bool Main::dirKeyUp[num_inp_dirs];
@@ -213,6 +215,9 @@ void Main::EarlyUpdate() {
     //inverted y
     iInputVec = IntVec2(processedKey[input_right] - processedKey[input_left], processedKey[input_down] - processedKey[input_up]);
     moving = iInputVec != IntVec2::Zero;
+    if (iInputVec != pastIInputVec) iInputVecOnFrame = iInputVec;
+    else iInputVecOnFrame = IntVec2::Zero;
+    pastIInputVec = iInputVec;
     //uncomment if needed
     //fInputVec2 = FVector2(GetKey(SDL_SCANCODE_L) - GetKey(SDL_SCANCODE_J), GetKey(SDL_SCANCODE_K) - GetKey(SDL_SCANCODE_I)).Normalized();
     fInputVec = FVector2(iInputVec);
@@ -269,6 +274,9 @@ static void Close() {
     WindowManager::window = nullptr;
     SDL_Quit();
 }
+void Main::SetDrawColor(void) {
+    SDL_SetRenderDrawColor(renderer, std::get<0>(renderDrawColor), std::get<1>(renderDrawColor), std::get<2>(renderDrawColor), 255);
+}
 Uint64 Main::pastTime;
 float Main::frequency;
 SDL_Renderer* Main::renderer = nullptr;
@@ -277,6 +285,7 @@ SDL_DisplayMode Main::DM;
 FVector2 Main::DisplaySize;
 FVector2 Main::halfDisplaySize;
 IntVec2 Main::halfDisplaySizeI;
+IntVec2 Main::DisplaySizeI;
 const tuple<float, float, float> Main::renderDrawColor = { 174.f, 189.f, 66.f };
 std::vector<const char*> Main::dirPaths;
 void Main::Start() {
@@ -286,6 +295,7 @@ void Main::Start() {
         bounds.min *= DisplaySize;
         bounds.max *= DisplaySize;
     }
+    DisplaySizeI = IntVec2(DisplaySize);
     halfDisplaySize = DisplaySize / 2.f;
     halfDisplaySizeI = IntVec2(halfDisplaySize);
     WindowManager::window = SDL_CreateWindow("Hello. My name is Kevin, I have changnesia.", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, Main::DM.w, Main::DM.h, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_MAXIMIZED);
@@ -294,12 +304,10 @@ void Main::Start() {
         return;
     }
     renderer = SDL_CreateRenderer(WindowManager::window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-    //SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
-    //auto GetCol = [](int ind) -> float {return std::get<ind>(static_cast<std::tuple<float, float, float>>(renderDrawColor)); };
-    SDL_SetRenderDrawColor(renderer, std::get<0>(renderDrawColor), std::get<1>(renderDrawColor), std::get<2>(renderDrawColor), 255);//above code doesn't work because compiler is stupid
     if (!renderer) {
         ThrowError("renderer couldn't be created");
     }
+    SetDrawColor();
     invRefreshRate = 1.f / static_cast<float>(Main::DM.refresh_rate);
     cout << "inverse refresh rate is " << invRefreshRate << '\n';
     if ((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) != IMG_INIT_PNG) {
@@ -354,12 +362,14 @@ int main(int argc, char* args[])
     Main::StartDTCounter();
     SDL_GetMouseState(&Main::rawMousePosition.x, &Main::rawMousePosition.y);
     do {
+        Main::SetDrawColor();
         SDL_RenderClear(Main::renderer);
         if (Main::IsPaused()) {
+            Main::EarlyUpdate();
             Main::RegisterInput();
-            if (Main::canChangePause) Main::CheckPauseState();
             Physics::PauseUpdate(Main::DefCapDeltaTime());
             Main::PauseUpdates();
+            if (Main::canChangePause) Main::CheckPauseState();
         pause_screen:
             Main::ClearInput();
             goto end_of_frame;

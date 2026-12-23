@@ -8,7 +8,6 @@
 class Player final {
 private:
 	static constexpr float rotationSpd = 500.f;
-	static constexpr float attackSlashAnimSpeed = 1.2f;
 	static constexpr float hurtAnimSpeed = 1.f;
 	static constexpr float spearRotationOffset = 225.f;
 	static constexpr float immuneTime = .13f;
@@ -39,6 +38,7 @@ private:
 	static float progressIncreaseScale;
 	static float progressIncreaseAdd;
 	static float initDamage;
+	static float attackSlashAnimSpeed;
 	static int coins;
 	static bool mouseVertical;
 	static bool colOnFrame;
@@ -109,14 +109,17 @@ public:
 	static inline FVector2 GetPosition(void) {
 		return player->GetPosition();
 	}
+	static void OnPlayerProjectileCollision(Collision *);
 	static void TakeDamage(float);
 	static void RegenHealth(float);
 	//.0f to 1.f
 	static void RegenStamina(float);
 	static void IncreaseProgress(float);
-	static void IncreasePickupRange(float);
+	static void IncreasePickupRangeByFactor(float);
+	static void IncreaseKnockback(float);
+	static void IncreaseAttackSpeed(float);
 	static void IncreaseRegenRate(float);
-	static void IncreaseHealth(float);
+	static void IncreaseHealthByFactor(float);
 	static void AddCoins(int);
 	static void UpgradeBaseSword(SDL_Color, float damageMultiplier);
 	static void ReplenishHealth(void);

@@ -49,5 +49,9 @@ https://bdragon1727.itch.io		->	("Free to use on non-commercial games, please le
 for
 insignia spell effects
 
+Credits go to:
+https://valletyh.itch.io		->	(https://valletyh.itch.io/icon-pack - "You can use these assets in commercial projects")
+for
+icons
 
 changes were made to some assets, and all work was built upon.

@@ -30,6 +30,7 @@ void Environment::Update(void) {
 		if (shop) {
 			//shop assigned to nullptr in destructor
 			delete shop;
+			shop = nullptr;
 		}
 		shop = new Shop();
 	}

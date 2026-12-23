@@ -386,6 +386,8 @@ class Main {
 public:
 	static constexpr SDL_Color color_white = SDL_Color(255, 255, 255, 255);
 	static constexpr SDL_Color color_red = SDL_Color(255, 0, 0, 255);
+	static constexpr float knockback_display_multiplier = .25f;
+	static constexpr float speed_display_multiplier = 100.f / 650.f;
 	typedef enum RenderType {
 		normal = 0,
 		renderUnder = 1,
@@ -445,6 +447,8 @@ public:
 	static FVector2 fInputVec;
 	static FVector2 fInputVec2;
 	static IntVec2 iInputVec;
+	static IntVec2 pastIInputVec;
+	static IntVec2 iInputVecOnFrame;
 	static IntVec2 rawMousePosition;
 	static IntVec2 GetMousePosition(void);
 	static bool leftClick, pastLeftClick;
@@ -479,6 +483,7 @@ public:
 	static FVector2 DisplaySize;
 	static FVector2 halfDisplaySize;
 	static IntVec2 halfDisplaySizeI;
+	static IntVec2 DisplaySizeI;
 	static FVector2 defaultPlrPos;
 	static IntVec2 defaultPlrPosI;
 	static float DeltaTime();
@@ -502,6 +507,7 @@ public:
 	static void LateUpdate(void);
 	static void Start(void);
 	static void Finalize(void);
+	static void SetDrawColor(void);
 	static const std::tuple<float, float, float> renderDrawColor;
 	template<typename T>
 	static inline void Swap(T& a, T& b) {

@@ -480,6 +480,9 @@ IntVec2 Physics::GetRealPos(Entity* entity, FVector2 origPos, bool useRenderOffs
 	SetRealPos(&rect, entity, origPos, useRenderOffset);
 	return IntVec2(rect);
 }
+IntVec2 Physics::GetRealPos(RigidBody *rigidBody, bool useRenderOffset) {
+	return GetRealPos(rigidBody->GetEntity(), rigidBody->GetPosition(), useRenderOffset);
+}
 static int animFramesPassed;
 void Physics::ProcessTexs(void) {
 	if (!currentEntity) return;

@@ -318,11 +318,11 @@ public:
 	inline Vector2 operator *=(Vector2 b) {
 		return *this = *this * b;
 	}
+	inline Vector2 operator *=(FVector2 b) {
+		return *this = IntVec2(static_cast<FVector2>(*this) * b);
+	}
 	inline Vector2 operator -=(Vector2 b) {
 		return *this = *this - b;
-	}
-	inline Vector2 operator *=(FVector2 b) {
-		return *this = static_cast<FVector2>(*this) * b;
 	}
 	//NOT the cross product. coudln't make this argument a reference or ptr so this is very slow. only use at initialization.
 	inline std::vector<Vector2> operator *(std::vector<Vector2> list) {
@@ -1076,6 +1076,7 @@ public:
 	static void Finalize(void);
 	static void SetRealPos(SDL_Rect* rect, Entity*, FVector2 origPos, bool useRenderOffset = true);
 	static IntVec2 GetRealPos(Entity*, FVector2 origPos, bool useRenderOffset = true);
+	static IntVec2 GetRealPos(RigidBody *rb, bool useRenderOffset = true);
 	static void ProcessTexs(void);
 	static void Update(float dt);
 	static void PauseUpdate(float dt);

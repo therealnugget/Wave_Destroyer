@@ -160,6 +160,7 @@
     <ClCompile Include="chest.cpp" />
     <ClCompile Include="create shapes.cpp" />
     <ClCompile Include="Crystal.cpp" />
+    <ClCompile Include="death screen.cpp" />
     <ClCompile Include="enemy.cpp" />
     <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="Environment.cpp" />
@@ -190,6 +191,7 @@
     <ClInclude Include="chest.hpp" />
     <ClInclude Include="create shapes.hpp" />
     <ClInclude Include="Crystal.hpp" />
+    <ClInclude Include="death screen.hpp" />
     <ClInclude Include="enemy.hpp" />
     <ClInclude Include="EnemySpawner.hpp" />
     <ClInclude Include="Environment.hpp" />

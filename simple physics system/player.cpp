@@ -21,6 +21,7 @@ float Player::plrAttkET = .0f;
 float Player::maxHealth = 70.f;
 float Player::health = Player::maxHealth;
 float Player::regenRate = .0f;
+float Player::attackSlashAnimSpeed = 1.2f;
 int Player::coins = 10;
 float Player::crystalColldierSizeMult = 1.4f;
 float Player::staminaDecreaseSpeed = 2500.f;
@@ -91,9 +92,7 @@ void Player::IncreaseProgress(float add) {
 	progressAmount += add;
 	if (progressAmount > maxProgress) {
 		progressAmount -= floorf(progressAmount / maxProgress) * maxProgress;
-		for (int i = 0; i < Item::numItems; i++) {
-			Item::MakeRandItem(i);
-		}
+		Item::MakeRandItems();
 		Main::TogglePauseState();
 		Main::canChangePause = false;
 		maxProgress = maxProgress * progressIncreaseScale + progressIncreaseAdd;
@@ -123,7 +122,13 @@ void Player::TakeDamage(float damage) {
 void Player::AddCoins(int additionalCoins) {
 	coins += additionalCoins;
 }
-void Player::IncreaseHealth(float increaseFactor) {
+void Player::IncreaseKnockback(float increase) {
+	knockBack += increase;
+}
+void Player::IncreaseAttackSpeed(float increase) {
+	attackSlashAnimSpeed += increase;
+}
+void Player::IncreaseHealthByFactor(float increaseFactor) {
 	maxHealth *= 1.f + increaseFactor;
 }
 void Player::UpgradeBaseSword(SDL_Color color, float damageMultiplier) {
@@ -133,7 +138,7 @@ void Player::UpgradeBaseSword(SDL_Color color, float damageMultiplier) {
 void Player::ReplenishHealth(void) {
 	health = maxHealth;
 }
-void Player::IncreasePickupRange(float increaseFactor) {
+void Player::IncreasePickupRangeByFactor(float increaseFactor) {
 	crystalColliderRb->ScaleNarrowPVert(1.f + increaseFactor);
 }
 void Player::IncreaseRegenRate(float increase) {
@@ -218,7 +223,7 @@ void Player::LateUpdate(void) {
 	}
 }
 rbList *Player::CreatePlayerProjectile(std::string basePath, const char* endPath, IntVec2 position, IntVec2 size, RigidBody **outRB, Entity ** outEnt, float rotation, SDL_Color color) {
-	auto data = SubRBData(basePath, { endPath }, Physics::DefaultSquareVerticesVec, position, size, SDL_Point(), FVector2::Zero, size * -.5f, Main::Tag::playerAttack, true, nullptr, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, rotation, 1.f, true, true, { Main::empty_cc }, true, .0f, Main::Layer::playerProjLayer, false, Main::normal, color);
+	auto data = SubRBData(basePath, { endPath }, Physics::DefaultSquareVerticesVec, position, size, SDL_Point(), FVector2::Zero, size * -.5f, Main::Tag::playerAttack, true, OnPlayerProjectileCollision, std::unordered_map<std::string, std::variant<FVector2, FVector2*>>(), std::unordered_map<std::string, bool>(), FVector2::Zero, rotation, 1.f, true, true, { Main::empty_cc }, true, .0f, Main::Layer::playerProjLayer, false, Main::normal, color);
 	auto node = Physics::SubscribeEntity(&data);
 	if (outRB) *outRB = node->value;
 	if (outEnt) {
@@ -228,6 +233,10 @@ rbList *Player::CreatePlayerProjectile(std::string basePath, const char* endPath
 		*outEnt = (*outRB)->GetEntity();
 	}
 	return node;
+}
+void Player::OnPlayerProjectileCollision(Collision* collision) {
+	if (!SpiderItem::GetEffectActive() || !collision->CompareTag(Main::Tag::enemy)) return;
+	SpiderItem::OnAttack(collision);
 }
 IntVec2 Player::GetProjectilePos(float out, FVector2 mouse) {
 	return plrAttkPos + mouse * out * projectileSpd;
